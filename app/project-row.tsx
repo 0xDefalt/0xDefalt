@@ -6,7 +6,6 @@ import type { Project } from "./projects";
 export function ProjectRow({ project, locale }: { project: Project; locale: Locale }) {
   const { category, credit, description, featured, id, links, programmingLanguages, tags, title } = project;
   const labels = copy[locale];
-  const summary = "text" in description ? description : { text: description[locale], language: locale };
   const className = featured ? "project-row project-row--featured" : "project-row";
 
   return (
@@ -25,7 +24,7 @@ export function ProjectRow({ project, locale }: { project: Project; locale: Loca
           ))}
         </p>
         <h3 id={`${id}-title`}>{title}</h3>
-        <p className="project-row__description" lang={summary.language}>{summary.text}</p>
+        <p className="project-row__description">{description[locale]}</p>
         {credit && (
           <p className="project-row__credit">
             {labels.forkOf} <Link href={credit.href} inline>{credit.name}</Link>
