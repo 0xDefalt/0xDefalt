@@ -185,6 +185,10 @@ body {
   &[data-language="Java"]::before {
     background-color: var(--portfolio-language-java);
   }
+
+  &[data-language="Rust"]::before {
+    background-color: var(--portfolio-language-rust);
+  }
 }
 
 .project-row__description {

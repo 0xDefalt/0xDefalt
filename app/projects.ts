@@ -95,4 +95,18 @@ export const projects: readonly Project[] = [
       { kind: "website", href: "https://whoareu-wine.vercel.app/" },
     ],
   },
+  {
+    id: "steam-cloud-manager",
+    title: "Defalt's Steam Cloud Manager",
+    category: "desktopApp",
+    tags: ["application"],
+    programmingLanguages: ["Rust"],
+    description: {
+      "pt-BR": "Liste, baixe e exclua arquivos do Steam Cloud pelo App ID do jogo.",
+      en: "List, download, and delete Steam Cloud files by game App ID.",
+    },
+    links: [
+      { kind: "github", href: "https://github.com/0xDefalt/steam-cloud-manager" },
+    ],
+  },
 ];
