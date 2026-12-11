@@ -38,6 +38,7 @@ export const projects: readonly Project[] = [
     title: "whoareu",
     category: "webApp",
     tags: ["application"],
+    programmingLanguages: ["TypeScript"],
     description: {
       "pt-BR": "Crie seu perfil e receba perguntas, inclusive anônimas.",
       en: "Create your profile and receive questions, including anonymous ones.",
@@ -102,7 +103,7 @@ export const projects: readonly Project[] = [
     tags: ["application"],
     programmingLanguages: ["Rust"],
     description: {
-      "pt-BR": "Aplicativo em Rust para gerenciar arquivos do Steam Cloud.",
+      "pt-BR": "Aplicativo em Rust cujo objetivo principal é gerenciar arquivos do Steam Cloud.",
       en: "Rust application with primary purpose of manage Steam Cloud files.",
     },
     links: [

@@ -189,6 +189,10 @@ body {
   &[data-language="Rust"]::before {
     background-color: var(--portfolio-language-rust);
   }
+
+  &[data-language="TypeScript"]::before {
+    background-color: var(--portfolio-language-typescript);
+  }
 }
 
 .project-row__description {

@@ -13,6 +13,7 @@ $latte: (
   lavender: #7287fd,
   peach: #fe640b,
   maroon: #e64553,
+  blue: #1e66f5,
 );
 
 $mocha: (
@@ -25,6 +26,7 @@ $mocha: (
   lavender: #b4befe,
   peach: #fab387,
   maroon: #eba0ac,
+  blue: #89b4fa,
 );
 
 @mixin apply($carbon-theme, $palette, $scheme, $link) {
@@ -67,6 +69,7 @@ $mocha: (
   --cds-button-primary-active: #{color.mix($lavender, $ink, $weight: 87%)};
   --portfolio-language-java: #{map.get($palette, peach)};
   --portfolio-language-rust: #{map.get($palette, maroon)};
+  --portfolio-language-typescript: #{map.get($palette, blue)};
 }
 
 @mixin light {
