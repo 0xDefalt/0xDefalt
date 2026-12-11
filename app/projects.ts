@@ -7,7 +7,7 @@ export type Project = {
   featured?: boolean;
   tags?: readonly ProjectTag[];
   programmingLanguages?: readonly string[];
-  description: Record<Locale, string>;
+  description: Record<Locale, string> | { text: string; language: Locale };
   credit?: { name: string; href: string };
   links: readonly { kind: ProjectLink; href: string }[];
 };
@@ -40,8 +40,8 @@ export const projects: readonly Project[] = [
     tags: ["minecraft"],
     programmingLanguages: ["Java"],
     description: {
-      "pt-BR": "Mod em Java cujo objetivo principal é personalizar o seletor de blocos.",
-      en: "Java mod with primary purpose of customize the block selector.",
+      text: "Java mod with primary purpose of customize the block selector.",
+      language: "en",
     },
     links: [
       { kind: "github", href: "https://github.com/0xdefalt/block-selector" },
@@ -55,8 +55,8 @@ export const projects: readonly Project[] = [
     tags: ["minecraft"],
     programmingLanguages: ["Java"],
     description: {
-      "pt-BR": "Mod em Java cujo objetivo principal é colocar tochas automaticamente.",
-      en: "Java mod with primary purpose of automatically placing torches.",
+      text: "Java mod with primary purpose of automatically placing torches.",
+      language: "en",
     },
     credit: {
       name: "necessary129/minecraft-autotorch",
@@ -73,8 +73,8 @@ export const projects: readonly Project[] = [
     category: "modpack",
     tags: ["minecraft"],
     description: {
-      "pt-BR": "Modpack para Minecraft com foco na experiência vanilla.",
-      en: "A Minecraft modpack focused on the vanilla experience.",
+      text: "Java modpack with primary purpose of improve the vanilla experience.",
+      language: "en",
     },
     links: [
       { kind: "github", href: "https://github.com/0xdefalt/vanilla-reforged" },
@@ -87,8 +87,8 @@ export const projects: readonly Project[] = [
     category: "webApp",
     tags: ["application"],
     description: {
-      "pt-BR": "Crie seu perfil e receba perguntas, inclusive anônimas.",
-      en: "Create your profile and receive questions, including anonymous ones.",
+      text: "O whoareu é uma plataforma de perguntas e respostas.",
+      language: "pt-BR",
     },
     links: [
       { kind: "github", href: "https://github.com/whoareu-app" },
@@ -102,8 +102,8 @@ export const projects: readonly Project[] = [
     tags: ["application"],
     programmingLanguages: ["Rust"],
     description: {
-      "pt-BR": "Liste, baixe e exclua arquivos do Steam Cloud pelo App ID do jogo.",
-      en: "List, download, and delete Steam Cloud files by game App ID.",
+      text: "Rust application with primary purpose of manage Steam Cloud files.",
+      language: "en",
     },
     links: [
       { kind: "github", href: "https://github.com/0xDefalt/steam-cloud-manager" },
