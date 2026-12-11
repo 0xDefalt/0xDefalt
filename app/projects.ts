@@ -88,7 +88,7 @@ export const projects: readonly Project[] = [
     category: "modpack",
     tags: ["minecraft"],
     description: {
-      "pt-BR": "Modpack para Minecraft Java com foco em aprimorar a experiência vanilla.",
+      "pt-BR": "Modpack para a edição Java do Minecraft cujo objetivo principal é aprimorar a experiência vanilla.",
       en: "Java modpack with primary purpose of improve the vanilla experience.",
     },
     links: [
