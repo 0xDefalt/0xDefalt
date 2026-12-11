@@ -1,4 +1,9 @@
-import type { Locale, ProjectCategory, ProjectLink, ProjectTag } from "./locales";
+import type {
+  Locale,
+  ProjectCategory,
+  ProjectLink,
+  ProjectTag,
+} from "./locales";
 
 export type Project = {
   id: string;
@@ -22,7 +27,8 @@ export const projects: readonly Project[] = [
     featured: true,
     tags: ["minecraft"],
     description: {
-      "pt-BR": "Servidor brasileiro de sobrevivência para Minecraft: Java & Bedrock.",
+      "pt-BR":
+        "Servidor brasileiro de sobrevivência para Minecraft: Java & Bedrock.",
       en: "Brazilian survival server for Minecraft: Java & Bedrock.",
     },
     links: [
@@ -30,7 +36,10 @@ export const projects: readonly Project[] = [
       { kind: "github", href: "https://github.com/StarsetNetwork" },
       { kind: "x", href: "https://x.com/StarsetNetwork" },
       { kind: "discord", href: "https://discord.starset.network/" },
-      { kind: "modrinth", href: "https://modrinth.com/organization/starsetnetwork" },
+      {
+        kind: "modrinth",
+        href: "https://modrinth.com/organization/starsetnetwork",
+      },
     ],
   },
   {
@@ -55,12 +64,16 @@ export const projects: readonly Project[] = [
     tags: ["minecraft"],
     programmingLanguages: ["Java"],
     description: {
-      "pt-BR": "Mod em Java cujo objetivo principal é personalizar o seletor de blocos.",
+      "pt-BR":
+        "Mod em Java cujo objetivo principal é personalizar o seletor de blocos.",
       en: "Java mod with primary purpose of customize the block selector.",
     },
     links: [
       { kind: "github", href: "https://github.com/0xdefalt/block-selector" },
-      { kind: "modrinth", href: "https://modrinth.com/mod/defalts-block-selector" },
+      {
+        kind: "modrinth",
+        href: "https://modrinth.com/mod/defalts-block-selector",
+      },
     ],
   },
   {
@@ -70,7 +83,8 @@ export const projects: readonly Project[] = [
     tags: ["minecraft"],
     programmingLanguages: ["Java"],
     description: {
-      "pt-BR": "Mod em Java cujo objetivo principal é colocar tochas automaticamente.",
+      "pt-BR":
+        "Mod em Java cujo objetivo principal é colocar tochas automaticamente.",
       en: "Java mod with primary purpose of automatically placing torches.",
     },
     credit: {
@@ -78,8 +92,14 @@ export const projects: readonly Project[] = [
       href: "https://github.com/necessary129/minecraft-autotorch",
     },
     links: [
-      { kind: "github", href: "https://github.com/0xdefalt/autotorch-reforged" },
-      { kind: "modrinth", href: "https://modrinth.com/mod/defalts-autotorch-reforged" },
+      {
+        kind: "github",
+        href: "https://github.com/0xdefalt/autotorch-reforged",
+      },
+      {
+        kind: "modrinth",
+        href: "https://modrinth.com/mod/defalts-autotorch-reforged",
+      },
     ],
   },
   {
@@ -88,12 +108,16 @@ export const projects: readonly Project[] = [
     category: "modpack",
     tags: ["minecraft"],
     description: {
-      "pt-BR": "Modpack para a edição Java do Minecraft cujo objetivo principal é aprimorar a experiência vanilla.",
+      "pt-BR":
+        "Modpack para Minecraft cujo objetivo principal é aprimorar a experiência vanilla.",
       en: "Java modpack with primary purpose of improve the vanilla experience.",
     },
     links: [
       { kind: "github", href: "https://github.com/0xdefalt/vanilla-reforged" },
-      { kind: "modrinth", href: "https://modrinth.com/project/defalts-vanilla-reforged" },
+      {
+        kind: "modrinth",
+        href: "https://modrinth.com/project/defalts-vanilla-reforged",
+      },
     ],
   },
   {
@@ -103,11 +127,15 @@ export const projects: readonly Project[] = [
     tags: ["application"],
     programmingLanguages: ["Rust"],
     description: {
-      "pt-BR": "Aplicativo em Rust cujo objetivo principal é gerenciar arquivos do Steam Cloud.",
+      "pt-BR":
+        "Aplicativo em Rust cujo objetivo principal é gerenciar arquivos do Steam Cloud.",
       en: "Rust application with primary purpose of manage Steam Cloud files.",
     },
     links: [
-      { kind: "github", href: "https://github.com/0xDefalt/steam-cloud-manager" },
+      {
+        kind: "github",
+        href: "https://github.com/0xDefalt/steam-cloud-manager",
+      },
     ],
   },
 ];
