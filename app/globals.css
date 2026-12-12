@@ -302,24 +302,68 @@
     aspect-ratio: 1;
     flex: none;
     border-radius: 50%;
-    background-color: var(--language-latte, var(--mauve));
-    background-color: light-dark(var(--language-latte, var(--mauve)), var(--language-mocha, var(--mauve)));
+    background-color: var(--technology-latte, var(--mauve));
+    background-color: light-dark(var(--technology-latte, var(--mauve)), var(--technology-mocha, var(--mauve)));
     content: "";
   }
 
-  [data-language="Java"] {
-    --language-latte: #fe640b;
-    --language-mocha: #fab387;
+  .skill-badge {
+    --skill-color: var(--technology-latte, var(--foreground));
+    border-color: color-mix(in srgb, var(--skill-color) 30%, var(--border));
+    background-color: color-mix(in srgb, var(--skill-color) 9%, var(--background));
   }
 
-  [data-language="Rust"] {
-    --language-latte: #e64553;
-    --language-mocha: #eba0ac;
+  @supports (color: light-dark(white, black)) {
+    .skill-badge {
+      --skill-color: light-dark(var(--technology-latte, var(--foreground)), var(--technology-mocha, var(--foreground)));
+    }
+  }
+
+  .skill-badge svg { color: var(--skill-color); }
+
+  :is([data-language="Java"], [data-skill="Java"]) {
+    --technology-latte: #fe640b;
+    --technology-mocha: #fab387;
+  }
+
+  :is([data-language="Rust"], [data-skill="Rust"]) {
+    --technology-latte: #e64553;
+    --technology-mocha: #eba0ac;
   }
 
   [data-language="PowerShell"] {
-    --language-latte: #1e66f5;
-    --language-mocha: #89b4fa;
+    --technology-latte: #1e66f5;
+    --technology-mocha: #89b4fa;
+  }
+
+  [data-skill="Kotlin"] {
+    --technology-latte: var(--mauve);
+    --technology-mocha: var(--mauve);
+  }
+
+  [data-skill="Zed"] {
+    --technology-latte: #209fb5;
+    --technology-mocha: #74c7ec;
+  }
+
+  [data-skill="Cursor"] {
+    --technology-latte: var(--lavender);
+    --technology-mocha: var(--lavender);
+  }
+
+  [data-skill="IntelliJ IDEA"] {
+    --technology-latte: #ea76cb;
+    --technology-mocha: #f5c2e7;
+  }
+
+  [data-skill="Android Studio"] {
+    --technology-latte: #40a02b;
+    --technology-mocha: #a6e3a1;
+  }
+
+  [data-skill="Git"] {
+    --technology-latte: #d20f39;
+    --technology-mocha: #f38ba8;
   }
 }
 
