@@ -5,15 +5,15 @@ import { IconExternalLink } from "./components/wensity/icons/external-link";
 import { copy, type Locale } from "./locales";
 import type { Project } from "./projects";
 
-export function ProjectRow({ project, locale }: { project: Project; locale: Locale }) {
-  const { category, credit, description, featured, id, links, programmingLanguages, tags, title } = project;
+export function ProjectRow({ project, locale, languages }: { project: Project; locale: Locale; languages: string[] }) {
+  const { category, credit, description, featured, id, links, tags, title } = project;
   const labels = copy[locale];
 
   return (
-    <article className={featured ? "md:col-span-2" : ""} id={id} aria-labelledby={id + "-title"}>
-      <Card className={featured ? "featured-card flex h-full flex-col" : "flex h-full flex-col"}>
-        <CardHeader className="space-y-0 p-5 sm:p-6">
-          <div className="flex flex-wrap items-center gap-x-2.5 gap-y-2 font-mono text-xs text-[var(--muted-foreground)]">
+    <article className={featured ? "sm:col-span-2" : ""} id={id} aria-labelledby={id + "-title"} tabIndex={-1}>
+      <Card className={featured ? "featured-card" : "flex h-full flex-col"}>
+        <CardHeader className="space-y-0 p-4">
+          <div className="flex flex-wrap items-center gap-x-2.5 gap-y-2 text-xs text-[var(--muted-foreground)]">
             {featured && (
               <Badge variant="brand" radius="pill" className="featured-label">{labels.mainProject}</Badge>
             )}
@@ -21,27 +21,33 @@ export function ProjectRow({ project, locale }: { project: Project; locale: Loca
               <Badge variant="neutral" radius="pill" key={tag}>{labels.tags[tag]}</Badge>
             ))}
             <span>{labels.categories[category]}</span>
-            {programmingLanguages?.map((language) => (
-              <span className="project-language" data-language={language} key={language}>{language}</span>
-            ))}
           </div>
-          <CardTitle id={id + "-title"} className={featured ? "mt-4 text-3xl leading-tight" : "mt-4 text-xl leading-tight"}>
+          <CardTitle id={id + "-title"} className={featured ? "mt-2.5 text-2xl leading-tight" : "mt-2.5 text-lg leading-tight"}>
             {title}
           </CardTitle>
-          <CardDescription className="mt-2 max-w-[62ch] text-sm leading-relaxed sm:text-base">
+          <CardDescription className="mt-2 max-w-[52ch] text-sm leading-relaxed">
             {description[locale]}
           </CardDescription>
+          {languages.length > 0 && (
+            <div className="mt-3 flex flex-wrap gap-1.5">
+              {languages.map((language) => (
+                <Badge variant="outline" radius="pill" size="sm" data-language={language} key={language}>
+                  {language}
+                </Badge>
+              ))}
+            </div>
+          )}
           {credit && (
             <p className="mt-2 text-xs leading-relaxed text-[var(--muted-foreground)]">
               {labels.forkOf}{" "}
-              <a className="break-all text-[var(--accent-text)] underline underline-offset-3" href={credit.href}>
+              <a className="break-all text-[var(--foreground)] underline decoration-[var(--mauve)] underline-offset-3" href={credit.href}>
                 {credit.name}
               </a>
             </p>
           )}
         </CardHeader>
-        <CardFooter className="mt-auto px-5 pt-0 pb-4 sm:px-6">
-          <ul className="flex flex-wrap gap-2" role="list">
+        <CardFooter className="mt-auto px-4 pt-0 pb-4">
+          <ul className="flex flex-wrap gap-1.5" role="list">
             {links.map(({ kind, href }, index) => {
               const label = labels.links[kind];
 
@@ -52,7 +58,7 @@ export function ProjectRow({ project, locale }: { project: Project; locale: Loca
                     aria-label={label + " — " + title}
                     variant={featured && index === 0 ? "default" : "outline"}
                     size="sm"
-                    className="min-h-11 px-2.5 sm:px-3"
+                    className="min-h-11 px-2.5"
                   >
                     {label} <IconExternalLink />
                   </ActionLink>

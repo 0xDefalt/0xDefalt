@@ -5,7 +5,7 @@ import { copy, languages, type Locale } from "./locales";
 import { restoreTheme } from "./theme";
 
 export function portfolioMetadata(locale: Locale): Metadata {
-  const title = "Defalt";
+  const title = "Erick · Android Engineer";
   const { bio: description } = copy[locale];
 
   return {

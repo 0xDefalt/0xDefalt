@@ -1,7 +1,7 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
   <rect width="64" height="64" fill="#1e1e2e"/>
   <!-- Wensity Icons: code (outline). https://ui.wensity.com/icons -->
-  <g transform="translate(8 8) scale(2)" fill="none" stroke="#b4befe" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+  <g transform="translate(8 8) scale(2)" fill="none" stroke="#cba6f7" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
     <path d="M7.25 6.75L3.72 10.58C2.88 11.48 2.88 12.52 3.72 13.42L7.25 17.25"/>
     <path d="M16.75 6.75L20.28 10.58C21.12 11.48 21.12 12.52 20.28 13.42L16.75 17.25"/>
     <path d="M14 4.75L10 19.25"/>

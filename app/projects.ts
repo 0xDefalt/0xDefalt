@@ -11,13 +11,13 @@ export type Project = {
   category: ProjectCategory;
   featured?: boolean;
   tags?: readonly ProjectTag[];
-  programmingLanguages?: readonly string[];
   description: Record<Locale, string>;
   credit?: { name: string; href: string };
   links: readonly { kind: ProjectLink; href: string }[];
 };
 
-export const githubProfile = "https://github.com/0xdefalt";
+export const githubHandle = "0xDefalt";
+export const githubProfile = `https://github.com/${githubHandle}`;
 
 export const projects: readonly Project[] = [
   {
@@ -47,7 +47,6 @@ export const projects: readonly Project[] = [
     title: "whoareu",
     category: "webApp",
     tags: ["application"],
-    programmingLanguages: ["TypeScript"],
     description: {
       "pt-BR": "Crie seu perfil e receba perguntas, inclusive anônimas.",
       en: "Create your profile and receive questions, including anonymous ones.",
@@ -62,7 +61,6 @@ export const projects: readonly Project[] = [
     title: "Defalt's Block Selector",
     category: "mod",
     tags: ["minecraft"],
-    programmingLanguages: ["Java"],
     description: {
       "pt-BR":
         "Mod em Java cujo objetivo principal é personalizar o seletor de blocos.",
@@ -81,7 +79,6 @@ export const projects: readonly Project[] = [
     title: "Defalt's AutoTorch Reforged",
     category: "mod",
     tags: ["minecraft"],
-    programmingLanguages: ["Java"],
     description: {
       "pt-BR":
         "Mod em Java cujo objetivo principal é colocar tochas automaticamente.",
@@ -125,7 +122,6 @@ export const projects: readonly Project[] = [
     title: "Defalt's Steam Cloud Manager",
     category: "desktopApp",
     tags: ["application"],
-    programmingLanguages: ["Rust"],
     description: {
       "pt-BR":
         "Aplicativo em Rust cujo objetivo principal é gerenciar arquivos do Steam Cloud.",
