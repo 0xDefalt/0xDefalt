@@ -1,8 +1,8 @@
 "use client";
 
-import { Switch } from "@carbon/icons-react";
-import { Button } from "@carbon/react";
 import { useState } from "react";
+import { Button } from "./components/wensity/button";
+import { IconRefresh } from "./components/wensity/icons/refresh";
 
 const windowsPath = "E:\\Projects\\";
 const linuxPath = "~/Projects/";
@@ -13,16 +13,14 @@ export function WorkspacePath({ showLinux, showWindows }: { showLinux: string; s
   const action = linux ? showWindows : showLinux;
 
   return (
-    <div className="hero__path">
-      <Button
-        aria-label={`${path} · ${action}`}
-        kind="ghost"
-        onClick={() => setLinux((current) => !current)}
-        renderIcon={Switch}
-        size="md"
-      >
-        <code>{path}</code>
-      </Button>
-    </div>
+    <Button
+      aria-label={`${path} · ${action}`}
+      variant="outline"
+      onClick={() => setLinux((current) => !current)}
+      rightIcon={<IconRefresh />}
+      className="min-h-11 font-mono"
+    >
+      <code>{path}</code>
+    </Button>
   );
 }

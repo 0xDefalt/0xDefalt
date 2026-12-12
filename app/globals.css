@@ -1,0 +1,188 @@
+@import "tailwindcss";
+
+@custom-variant dark {
+  &:where([data-theme="dark"] *) { @slot; }
+  @media (prefers-color-scheme: dark) {
+    &:where(:root:not([data-theme]) *) { @slot; }
+  }
+}
+
+@layer theme {
+  :root {
+    color-scheme: light;
+    --background: #eff1f5;
+    --surface: #e6e9ef;
+    --border: #ccd0da;
+    --foreground: #4c4f69;
+    --muted-foreground: #5c5f77;
+    --lavender: #7287fd;
+    --accent-text: color-mix(in srgb, var(--lavender) 55%, #11111b);
+    --language-java: #fe640b;
+    --language-rust: #e64553;
+    --language-typescript: #1e66f5;
+
+    --accent-wash: color-mix(in srgb, var(--lavender) 14%, var(--surface));
+    --primitive-control-solid: var(--lavender);
+    --primitive-control-solid-hover: color-mix(in srgb, var(--lavender) 94%, #11111b);
+    --primitive-control-solid-active: color-mix(in srgb, var(--lavender) 88%, #11111b);
+    --primitive-control-solid-foreground: #11111b;
+    --primitive-surface-elevated: var(--surface);
+    --primitive-control-face: var(--surface);
+    --primitive-frame-face: var(--background);
+    --primitive-ring: var(--accent-text);
+    --primitive-edge: var(--border);
+    --primitive-tint-hover: color-mix(in srgb, var(--lavender) 12%, transparent);
+    --primitive-tint-press: color-mix(in srgb, var(--foreground) 12%, transparent);
+    --primitive-groove-shadow: var(--border);
+    --primitive-groove-highlight: color-mix(in srgb, var(--foreground) 5%, transparent);
+    --primitive-radius-control: 0.625rem;
+    --primitive-radius-control-sm: 0.375rem;
+    --primitive-radius-surface: 0.875rem;
+    --primitive-control-height-sm: 2rem;
+    --primitive-control-height-md: 2.5rem;
+    --primitive-control-height-lg: 2.875rem;
+    --primitive-motion-fast: 100ms;
+    --primitive-motion-moderate: 160ms;
+    --primitive-font-display: var(--font-sans);
+  }
+
+  @media (prefers-color-scheme: dark) {
+    :root:not([data-theme]) {
+      --color-mode: dark;
+    }
+  }
+
+  :root[data-theme="dark"] {
+    --color-mode: dark;
+  }
+
+  @supports (color: light-dark(white, black)) {
+    :root {
+      color-scheme: var(--color-mode, light);
+      --background: light-dark(#eff1f5, #1e1e2e);
+      --surface: light-dark(#e6e9ef, #181825);
+      --border: light-dark(#ccd0da, #313244);
+      --foreground: light-dark(#4c4f69, #cdd6f4);
+      --muted-foreground: light-dark(#5c5f77, #bac2de);
+      --lavender: light-dark(#7287fd, #b4befe);
+      --accent-text: light-dark(color-mix(in srgb, #7287fd 55%, #11111b), #b4befe);
+      --language-java: light-dark(#fe640b, #fab387);
+      --language-rust: light-dark(#e64553, #eba0ac);
+      --language-typescript: light-dark(#1e66f5, #89b4fa);
+    }
+  }
+}
+
+@layer base {
+  body {
+    background: var(--background);
+    color: var(--foreground);
+  }
+
+  [id] {
+    scroll-margin-block-start: 1rem;
+  }
+
+  :where(a, button):focus-visible {
+    outline: 2px solid var(--primitive-ring);
+    outline-offset: 3px;
+  }
+
+  button:not(:disabled) {
+    cursor: pointer;
+  }
+}
+
+@layer components {
+  /* Subset of the Wensity surface roles used by this portfolio. */
+  [data-surface] {
+    --surface-tint: transparent;
+    border: 1px solid var(--surface-rim);
+    background-color: var(--surface-face);
+    background-image: linear-gradient(var(--surface-tint), var(--surface-tint));
+  }
+
+  [data-surface="panel"], [data-surface="control"], [data-surface="frame"] {
+    --surface-rim: var(--primitive-edge);
+  }
+
+  [data-surface="panel"] { --surface-face: var(--primitive-surface-elevated); }
+  [data-surface="control"] { --surface-face: var(--primitive-control-face); }
+  [data-surface="frame"] { --surface-face: var(--primitive-frame-face); }
+
+  [data-surface="fill"] {
+    --surface-face: var(--primitive-control-solid);
+    --surface-rim: color-mix(in srgb, var(--surface-face) 80%, #11111b);
+  }
+
+  [data-surface="flat"] {
+    --surface-face: transparent;
+    --surface-rim: transparent;
+  }
+
+  [data-groove="horizontal"] {
+    height: 2px;
+    background: linear-gradient(var(--primitive-groove-shadow) 0 1px, var(--primitive-groove-highlight) 1px);
+  }
+
+  @media (hover: hover) {
+    :where(a, button):is([data-surface="control"], [data-surface="flat"]):hover {
+      --surface-tint: var(--primitive-tint-hover);
+    }
+  }
+
+  .page-shell {
+    width: min(100% - clamp(2rem, 7vw, 6rem), 68rem);
+    margin-inline: auto;
+  }
+
+  .skip-link {
+    position: fixed;
+    z-index: 1;
+    inset: 0.75rem auto auto 0.75rem;
+    translate: 0 -150%;
+    border-radius: var(--primitive-radius-control);
+    padding: 0.75rem 1rem;
+    background: var(--surface);
+  }
+
+  .skip-link:focus { translate: 0; }
+
+  .hero {
+    padding-block: clamp(3rem, 7vw, 5rem);
+  }
+
+  .hero-title {
+    margin-block-start: 0.9rem;
+    font-size: clamp(4rem, 12vw, 7.25rem);
+    font-weight: 650;
+    line-height: 0.95;
+    letter-spacing: -0.075em;
+  }
+
+  .featured-card[data-surface="panel"] {
+    --surface-face: color-mix(in srgb, var(--lavender) 7%, var(--surface));
+    --surface-rim: color-mix(in srgb, var(--lavender) 45%, var(--border));
+    border-inline-start: 3px solid var(--lavender);
+  }
+
+  .project-language {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.375rem;
+  }
+
+  .project-language::before {
+    width: 0.5rem;
+    height: 0.5rem;
+    border-radius: 50%;
+    background: var(--language-color, var(--accent-text));
+    content: "";
+  }
+
+  [data-language="Java"] { --language-color: var(--language-java); }
+  [data-language="Rust"] { --language-color: var(--language-rust); }
+  [data-language="TypeScript"] { --language-color: var(--language-typescript); }
+}
+
+.featured-label { color: var(--accent-text); }

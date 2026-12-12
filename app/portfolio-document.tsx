@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import type { ReactNode } from "react";
-import "./globals.scss";
+import "./globals.css";
 import { copy, languages, type Locale } from "./locales";
 import { restoreTheme } from "./theme";
 

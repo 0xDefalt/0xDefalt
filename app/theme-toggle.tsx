@@ -1,8 +1,9 @@
 "use client";
 
 import { useSyncExternalStore } from "react";
-import { HeaderGlobalAction } from "@carbon/react";
-import { Asleep, Light } from "@carbon/icons-react";
+import { Button } from "./components/wensity/button";
+import { IconMoon } from "./components/wensity/icons/moon";
+import { IconSun } from "./components/wensity/icons/sun";
 import { darkModeQuery, themeStorageKey } from "./theme";
 
 function subscribeToTheme(onChange: () => void) {
@@ -38,12 +39,14 @@ export function ThemeToggle({ enableLight, enableDark }: { enableLight: string; 
   const dark = useSyncExternalStore(subscribeToTheme, isDarkMode, () => false);
 
   return (
-    <HeaderGlobalAction
+    <Button
       aria-label={dark ? enableLight : enableDark}
       onClick={toggleTheme}
-      tooltipAlignment="end"
+      variant="ghost"
+      size="icon"
+      className="size-11"
     >
-      {dark ? <Light size={20} aria-hidden="true" /> : <Asleep size={20} aria-hidden="true" />}
-    </HeaderGlobalAction>
+      {dark ? <IconSun /> : <IconMoon />}
+    </Button>
   );
 }
