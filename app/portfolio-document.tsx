@@ -5,17 +5,28 @@ import { copy, languages, type Locale } from "./locales";
 import { restoreTheme } from "./theme";
 
 export function portfolioMetadata(locale: Locale): Metadata {
-  const title = "Erick · Android Engineer";
+  const title = "Erick · Software Engineer";
   const { bio: description } = copy[locale];
 
   return {
     title,
     description,
-    openGraph: { title, description, type: "website", locale: languages[locale].ogLocale },
+    openGraph: {
+      title,
+      description,
+      type: "website",
+      locale: languages[locale].ogLocale,
+    },
   };
 }
 
-export function PortfolioDocument({ children, locale }: { children: ReactNode; locale: Locale }) {
+export function PortfolioDocument({
+  children,
+  locale,
+}: {
+  children: ReactNode;
+  locale: Locale;
+}) {
   return (
     <html lang={locale} suppressHydrationWarning>
       <head>

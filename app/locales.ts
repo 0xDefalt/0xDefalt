@@ -1,13 +1,25 @@
 export const languages = {
-  "pt-BR": { href: "/", projectsHref: "/projects/", code: "PT-BR", name: "Português do Brasil", ogLocale: "pt_BR" },
-  en: { href: "/en/", projectsHref: "/en/projects/", code: "EN", name: "English", ogLocale: "en_US" },
+  "pt-BR": {
+    href: "/",
+    projectsHref: "/projects/",
+    code: "PT-BR",
+    name: "Português do Brasil",
+    ogLocale: "pt_BR",
+  },
+  en: {
+    href: "/en/",
+    projectsHref: "/en/projects/",
+    code: "EN",
+    name: "English",
+    ogLocale: "en_US",
+  },
 } as const;
 
 export type Locale = keyof typeof languages;
 
 export const copy = {
   "pt-BR": {
-    bio: "Desenvolvimento Android com Kotlin e Java.",
+    bio: "poc mass, defalt ;v.,",
     email: "E-mail",
     skipToContent: "Pular para o conteúdo",
     navigation: "Navegação principal",
@@ -43,10 +55,16 @@ export const copy = {
       desktopApp: "Desktop · Windows",
     },
     tags: { minecraft: "Minecraft", application: "Aplicação" },
-    links: { github: "GitHub", modrinth: "Modrinth", website: "Website", x: "X (Twitter)", discord: "Discord" },
+    links: {
+      github: "GitHub",
+      modrinth: "Modrinth",
+      website: "Website",
+      x: "X (Twitter)",
+      discord: "Discord",
+    },
   },
   en: {
-    bio: "Android development with Kotlin and Java.",
+    bio: "poc mass, defalt ;v.,",
     email: "Email",
     skipToContent: "Skip to content",
     navigation: "Main navigation",
@@ -82,7 +100,13 @@ export const copy = {
       desktopApp: "Desktop · Windows",
     },
     tags: { minecraft: "Minecraft", application: "App" },
-    links: { github: "GitHub", modrinth: "Modrinth", website: "Website", x: "X (Twitter)", discord: "Discord" },
+    links: {
+      github: "GitHub",
+      modrinth: "Modrinth",
+      website: "Website",
+      x: "X (Twitter)",
+      discord: "Discord",
+    },
   },
 };
 
