@@ -53,7 +53,7 @@ export const projects: readonly Project[] = [
     },
     links: [
       { kind: "github", href: "https://github.com/whoareu-app" },
-      { kind: "website", href: "https://whoareu-wine.vercel.app/" },
+      { kind: "website", href: "https://whoareu.app/" },
     ],
   },
   {
