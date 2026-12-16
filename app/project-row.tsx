@@ -4,30 +4,52 @@ import { Card, CardDescription, CardFooter, CardHeader, CardTitle } from "./comp
 import { IconExternalLink } from "./components/wensity/icons/external-link";
 import { copy, type Locale } from "./locales";
 import type { Project } from "./projects";
+import type { ProjectMetadata } from "./project-metadata";
 
-export function ProjectRow({ project, locale, languages }: { project: Project; locale: Locale; languages: string[] }) {
+export function ProjectRow({
+  project, locale, languages, version, mainPush,
+}: { project: Project; locale: Locale } & ProjectMetadata) {
   const { category, credit, description, featured, id, links, tags, title } = project;
   const labels = copy[locale];
 
   return (
-    <article className={featured ? "sm:col-span-2" : ""} id={id} aria-labelledby={id + "-title"} tabIndex={-1}>
+    <article className={featured ? "col-span-full" : ""} id={id} aria-labelledby={id + "-title"} tabIndex={-1}>
       <Card className={featured ? "featured-card" : "flex h-full flex-col"}>
         <CardHeader className="space-y-0 p-4">
-          <div className="flex flex-wrap items-center gap-x-2.5 gap-y-2 text-xs text-[var(--muted-foreground)]">
+          <div className="flex flex-wrap items-center gap-x-2.5 gap-y-2 text-caption text-[var(--muted-foreground)]">
             {featured && (
               <Badge variant="brand" radius="pill" className="featured-label">{labels.mainProject}</Badge>
             )}
             {tags?.map((tag) => (
               <Badge variant="neutral" radius="pill" key={tag}>{labels.tags[tag]}</Badge>
             ))}
-            <span>{labels.categories[category]}</span>
+            <div className="inline-flex max-w-full flex-wrap items-center gap-2">
+              <span>{labels.categories[category]}</span>
+              {version && (
+                <Badge variant="outline" radius="pill" className="tabular-nums">
+                  <span className="sr-only">{labels.version} </span>
+                  {version.replace(/^v(?=\d)/i, "")}
+                </Badge>
+              )}
+            </div>
           </div>
-          <CardTitle id={id + "-title"} className={featured ? "mt-2.5 text-2xl leading-tight" : "mt-2.5 text-lg leading-tight"}>
+          <CardTitle id={id + "-title"} className={featured ? "mt-2.5 text-title" : "mt-2.5"}>
             {title}
           </CardTitle>
-          <CardDescription className="mt-2 max-w-[52ch] text-sm leading-relaxed">
+          <CardDescription className="mt-2 max-w-[52ch]">
             {description[locale]}
           </CardDescription>
+          {mainPush && (
+            <p className="mt-3 text-caption tabular-nums text-[var(--muted-foreground)]">
+              {labels.lastUpdated} ·{" "}
+              <time dateTime={mainPush}>
+                {new Intl.DateTimeFormat(locale, {
+                  dateStyle: "medium",
+                  timeZone: "America/Sao_Paulo",
+                }).format(new Date(mainPush))}
+              </time>
+            </p>
+          )}
           {languages.length > 0 && (
             <div className="mt-3 flex flex-wrap gap-1.5">
               {languages.map((language) => (
@@ -38,9 +60,9 @@ export function ProjectRow({ project, locale, languages }: { project: Project; l
             </div>
           )}
           {credit && (
-            <p className="mt-2 text-xs leading-relaxed text-[var(--muted-foreground)]">
+            <p className="mt-2 text-caption text-[var(--muted-foreground)]">
               {labels.forkOf}{" "}
-              <a className="break-all text-[var(--foreground)] underline decoration-[var(--mauve)] underline-offset-3" href={credit.href}>
+              <a className="text-[var(--foreground)] underline decoration-[var(--accent)] underline-offset-3" href={credit.href}>
                 {credit.name}
               </a>
             </p>

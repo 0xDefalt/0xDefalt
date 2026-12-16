@@ -34,7 +34,7 @@ export interface BadgeProps extends React.HTMLAttributes<HTMLElement> {
 
 const base = cn(
   "group/badge relative inline-flex max-w-full shrink-0 items-center justify-center overflow-hidden",
-  "border font-medium leading-none tracking-[-0.005em] select-none",
+  "border text-label select-none",
   "transition-[background,border-color,color,box-shadow,opacity] duration-[var(--primitive-motion-fast)] ease-[var(--primitive-ease,cubic-bezier(0.22,1,0.36,1))]",
   "focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--primitive-ring)] focus-visible:ring-offset-2 focus-visible:ring-offset-[var(--background)]",
   "[&_svg]:pointer-events-none [&_svg]:shrink-0",
@@ -43,9 +43,9 @@ const base = cn(
 const interactiveClasses = "cursor-default";
 
 const sizes: Record<BadgeSize, string> = {
-  sm: "h-6 gap-1.5 px-2.5 text-[11px] [&_svg]:size-3",
-  md: "h-7 gap-1.5 px-3 text-xs [&_svg]:size-3.5",
-  lg: "h-8 gap-2 px-3.5 text-[13px] [&_svg]:size-4",
+  sm: "min-h-6 gap-1.5 px-2.5 text-caption [&_svg]:size-3",
+  md: "min-h-7 gap-1.5 px-3 [&_svg]:size-3.5",
+  lg: "min-h-8 gap-2 px-3.5 [&_svg]:size-4",
 };
 
 const radii: Record<BadgeRadius, string> = {
@@ -171,7 +171,7 @@ export const Badge = React.forwardRef<HTMLElement, BadgeProps>(
           </span>
         ) : null}
         {leftIcon ? <span className="relative z-10 inline-flex">{leftIcon}</span> : null}
-        <span className="relative z-10 min-w-0 truncate">{children}</span>
+        <span className="relative z-10 min-w-0 wrap-anywhere">{children}</span>
         {rightIcon ? (
           <span className="relative z-10 inline-flex opacity-75 transition-opacity group-hover/badge:opacity-100">
             {rightIcon}

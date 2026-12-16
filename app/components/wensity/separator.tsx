@@ -107,14 +107,14 @@ export const Separator = React.forwardRef<HTMLDivElement, SeparatorProps>(
         className={cn(
           "flex items-center text-[var(--muted-foreground)] select-none",
           isHorizontal
-            ? "flex-row w-full gap-3 text-[11px] font-semibold tracking-wider"
-            : "flex-col h-full gap-3 py-1 text-[10px] font-semibold tracking-wider",
+            ? "flex-row w-full gap-3 text-label"
+            : "flex-col h-full gap-3 py-1 text-label",
           className
         )}
         {...props}
       >
         <div className={cn(getLineStyles(true), line1Flex)} />
-        <span className="shrink-0 text-[10px] uppercase text-[var(--muted-foreground)]">
+        <span className="shrink-0 text-[var(--muted-foreground)]">
           {label}
         </span>
         <div className={cn(getLineStyles(false), line2Flex)} />

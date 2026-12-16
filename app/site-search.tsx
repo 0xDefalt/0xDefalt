@@ -79,7 +79,7 @@ export function SiteSearch({ entries, locale, basePath }: {
                   placeholder={labels.searchPlaceholder}
                   autoComplete="off"
                   spellCheck={false}
-                  className="h-13 min-w-0 flex-1 bg-transparent text-base outline-none placeholder:text-[var(--muted-foreground)]"
+                  className="h-13 min-w-0 flex-1 bg-transparent text-body outline-none placeholder:text-[var(--muted-foreground)]"
                 />
                 <Dialog.Close render={<Button variant="ghost" size="icon" className="size-11" aria-label={labels.closeSearch}><IconClose /></Button>} />
               </div>
@@ -97,15 +97,15 @@ export function SiteSearch({ entries, locale, basePath }: {
                     }}
                     className="flex min-h-11 cursor-pointer flex-col justify-center gap-0.5 rounded-[var(--primitive-radius-control)] px-3 py-2 outline-none data-highlighted:bg-[var(--accent-wash)]"
                   >
-                    <span className="font-semibold">{entry.title}</span>
+                    <span className="text-label">{entry.title}</span>
                     {entry.description && (
-                      <span className="text-sm text-[var(--muted-foreground)]">{entry.description}</span>
+                      <span className="text-caption text-[var(--muted-foreground)]">{entry.description}</span>
                     )}
                   </Autocomplete.Item>
                 ))}
               </Autocomplete.List>
               {results.length === 0 && (
-                <p role="status" className="px-4 pb-4 text-sm text-[var(--muted-foreground)]">{labels.searchEmpty}</p>
+                <p role="status" className="px-4 pb-4 text-caption text-[var(--muted-foreground)]">{labels.searchEmpty}</p>
               )}
             </Autocomplete.Root>
           </Dialog.Popup>

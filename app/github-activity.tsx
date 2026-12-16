@@ -48,7 +48,7 @@ export function GitHubActivity({ locale }: { locale: Locale }) {
   return (
     <section className="profile-section" id="github-activity" aria-labelledby="github-activity-title" tabIndex={-1}>
       <div className="mb-2 flex flex-wrap items-center justify-between gap-x-3">
-        <h2 id="github-activity-title" className="section-title">{labels.activity}</h2>
+        <h2 id="github-activity-title" className="text-title">{labels.activity}</h2>
         <ActionLink href={githubProfile} className="min-h-11 px-1.5">
           {githubHandle} <IconExternalLink />
         </ActionLink>
@@ -56,7 +56,7 @@ export function GitHubActivity({ locale }: { locale: Locale }) {
 
       <Card className="px-3 py-3.5 sm:px-4">
         {typeof activity === "string" ? (
-          <p role="status" className="grid min-h-28 place-items-center text-center text-sm text-[var(--muted-foreground)]">
+          <p role="status" className="grid min-h-28 place-items-center text-center text-body text-[var(--muted-foreground)]">
             {activity === "loading" ? labels.activityLoading : labels.activityUnavailable}
           </p>
         ) : (
@@ -82,13 +82,19 @@ function ContributionCalendar({ calendar, locale }: { calendar: Calendar; locale
             const firstDate = weekStarts[weekIndex];
             const month = firstDate?.slice(0, 7);
             const previousMonth = weekStarts[weekIndex - 1]?.slice(0, 7);
-            const monthLabel = firstDate && month !== previousMonth
+            const shortFirstMonth = weekIndex === 0 && weekStarts[3]?.slice(0, 7) !== month;
+            const monthLabel = firstDate && !shortFirstMonth && month !== previousMonth
               ? monthFormatter.format(new Date(firstDate))
               : "";
 
             return (
               <div key={weekIndex} className="activity-week">
-                <span className="activity-month">{monthLabel}</span>
+                <span
+                  className="activity-month"
+                  data-compact-hidden={month && Number(month.slice(5)) % 2 === 0}
+                >
+                  {monthLabel}
+                </span>
                 {week.map((day, dayIndex) => (
                   <span
                     key={dayIndex}
@@ -103,7 +109,7 @@ function ContributionCalendar({ calendar, locale }: { calendar: Calendar; locale
         </div>
       </div>
 
-      <div className="mt-3 flex flex-wrap items-center justify-between gap-x-4 gap-y-2 text-xs text-[var(--muted-foreground)]">
+      <div className="mt-3 flex flex-wrap items-center justify-between gap-x-4 gap-y-2 text-caption tabular-nums text-[var(--muted-foreground)]">
         <span>{summary}</span>
         <span className="activity-legend" aria-hidden="true">
           {labels.activityLess}

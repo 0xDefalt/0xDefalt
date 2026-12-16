@@ -35,7 +35,7 @@ export interface ButtonProps
 
 const base =
   "wensity-button relative inline-flex shrink-0 transform-gpu items-center justify-center gap-2 whitespace-nowrap rounded-[var(--primitive-radius-control)] " +
-  "text-sm font-medium select-none touch-manipulation " +
+  "text-label select-none touch-manipulation " +
   // Colour answers fast; the release (depth + press) settles on moderate, and
   // pressing drops every property to fast so the press lands immediately.
   "transition-[background-color,border-color,box-shadow,color,opacity,translate] [transition-duration:var(--primitive-motion-fast),var(--primitive-motion-fast),var(--primitive-motion-moderate),var(--primitive-motion-fast),var(--primitive-motion-fast),var(--primitive-motion-moderate)] active:[transition-duration:var(--primitive-motion-fast)] ease-[var(--primitive-ease,cubic-bezier(0.23,1,0.32,1))] motion-reduce:transition-[background-color,border-color,box-shadow,color,opacity] " +
@@ -101,9 +101,9 @@ const variants: Record<ButtonVariant, string> = {
 };
 
 const sizes: Record<ButtonSize, string> = {
-  sm: "h-[var(--primitive-control-height-sm)] gap-1.5 px-3.5 text-xs",
+  sm: "h-[var(--primitive-control-height-sm)] gap-1.5 px-3.5",
   md: "h-[var(--primitive-control-height-md)] gap-2 px-4",
-  lg: "h-[var(--primitive-control-height-lg)] gap-2 px-5 text-[15px]",
+  lg: "h-[var(--primitive-control-height-lg)] gap-2 px-5",
   icon: "h-9 w-9 gap-0 p-0",
 };
 

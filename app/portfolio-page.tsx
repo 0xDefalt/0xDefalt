@@ -1,6 +1,6 @@
 import { ActionLink } from "./components/action-link";
 import { skills } from "./components/skill-icons/data";
-import { Badge } from "./components/wensity/badge";
+import { Skills } from "./skills";
 import { Button } from "./components/wensity/button";
 import { IconChevronDown } from "./components/wensity/icons/chevron-down";
 import { IconCode } from "./components/wensity/icons/code";
@@ -8,7 +8,7 @@ import { IconExternalLink } from "./components/wensity/icons/external-link";
 import { Separator } from "./components/wensity/separator";
 import { GitHubActivity } from "./github-activity";
 import { copy, languages, type Locale } from "./locales";
-import { getProjectLanguages } from "./project-languages";
+import { getProjectMetadata } from "./project-metadata";
 import { ProjectRow } from "./project-row";
 import { githubHandle, githubProfile, projects } from "./projects";
 import { SiteSearch } from "./site-search";
@@ -32,7 +32,7 @@ export async function PortfolioPage({
   const projectCards = await Promise.all(
     projects.map(async (project) => ({
       project,
-      languages: await getProjectLanguages(project),
+      ...await getProjectMetadata(project),
     })),
   );
   const searchEntries: SearchEntry[] = [
@@ -63,7 +63,7 @@ export async function PortfolioPage({
     {
       title: labels.skills,
       href: `${site.href}#skills`,
-      keywords: skills.map(({ name }) => name),
+      keywords: [...skills.map(({ name }) => name), ...Object.values(labels.skillCategories), "AI"],
     },
     ...projectCards.map(({ project, languages }) => ({
       title: project.title,
@@ -85,11 +85,11 @@ export async function PortfolioPage({
         {labels.skipToContent}
       </a>
       <header className="page-shell">
-        <div className="flex min-h-14 items-center justify-between gap-1">
+        <div className="flex min-h-14 flex-wrap items-center justify-between gap-1">
           <ActionLink
             href={catalog ? site.href : "#top"}
             internal={catalog}
-            className="min-h-11 gap-2 px-1.5 font-bold"
+            className="min-h-11 gap-2 px-1.5 font-semibold tabular-nums slashed-zero"
           >
             <span className="brand-mark">
               <IconCode />
@@ -97,7 +97,7 @@ export async function PortfolioPage({
             <span className="text-[var(--foreground)]">{githubHandle}</span>
           </ActionLink>
           <nav
-            className="flex items-center gap-0.5 sm:gap-1"
+            className="ml-auto flex items-center gap-0.5 sm:gap-1"
             aria-label={labels.navigation}
           >
             <SiteSearch
@@ -111,7 +111,7 @@ export async function PortfolioPage({
               hrefLang={alternateLocale}
               lang={alternateLocale}
               aria-label={`${alternate.code} — ${alternate.name}`}
-              className="min-h-11 min-w-11 px-2 text-xs"
+              className="min-h-11 min-w-11 px-2"
             >
               {alternate.code}
             </ActionLink>
@@ -142,17 +142,17 @@ export async function PortfolioPage({
           )}
           <ProjectsHeading
             id="projects-title"
-            className={catalog ? "profile-title mb-4" : "section-title mb-3"}
+            className={catalog ? "text-display mb-4" : "text-title mb-3"}
           >
             {labels.projects}
           </ProjectsHeading>
-          <div className="grid gap-3 sm:grid-cols-2">
-            {visibleProjects.map(({ project, languages }) => (
+          <div className="grid grid-cols-[repeat(auto-fit,minmax(min(100%,17rem),1fr))] gap-3">
+            {visibleProjects.map(({ project, ...metadata }) => (
               <ProjectRow
                 key={project.id}
                 project={project}
                 locale={locale}
-                languages={languages}
+                {...metadata}
               />
             ))}
           </div>
@@ -161,7 +161,7 @@ export async function PortfolioPage({
               internal
               href={site.projectsHref}
               variant="outline"
-              className="mt-4 min-h-11 px-3.5"
+              className="mt-4 h-auto min-h-11 max-w-full px-3.5 py-2 text-center whitespace-normal"
             >
               {labels.allProjects} <IconChevronDown className="-rotate-90" />
             </ActionLink>
@@ -170,46 +170,7 @@ export async function PortfolioPage({
         {!catalog && (
           <>
             <Separator aria-hidden="true" />
-            <section
-              className="profile-section"
-              id="skills"
-              aria-labelledby="skills-title"
-              tabIndex={-1}
-            >
-              <h2 id="skills-title" className="section-title">
-                {labels.skills}
-              </h2>
-              <ul className="mt-3 flex flex-wrap gap-2" role="list">
-                {skills.map(({ name, paths }) => (
-                  <li key={name}>
-                    <Badge
-                      className="skill-badge"
-                      data-skill={name}
-                      variant="outline"
-                      radius="pill"
-                      leftIcon={
-                        <svg
-                          aria-hidden="true"
-                          focusable="false"
-                          viewBox="0 0 24 24"
-                          fill="none"
-                          stroke="currentColor"
-                          strokeWidth={1.5}
-                          strokeLinecap="round"
-                          strokeLinejoin="round"
-                        >
-                          {paths.map((path) => (
-                            <path key={path} d={path} />
-                          ))}
-                        </svg>
-                      }
-                    >
-                      {name}
-                    </Badge>
-                  </li>
-                ))}
-              </ul>
-            </section>
+            <Skills locale={locale} />
           </>
         )}
       </main>
@@ -249,10 +210,10 @@ function Profile({ locale }: { locale: Locale }) {
             E
           </div>
           <div>
-            <h1 id="profile-title" className="profile-title">
+            <h1 id="profile-title" className="text-display">
               Erick
             </h1>
-            <p className="mt-1 text-base font-medium text-[var(--muted-foreground)] sm:text-lg">
+            <p className="mt-1 text-body font-medium text-[var(--muted-foreground)]">
               Software Engineer
             </p>
           </div>
@@ -266,10 +227,10 @@ function Profile({ locale }: { locale: Locale }) {
         aria-labelledby="about-title"
         tabIndex={-1}
       >
-        <h2 id="about-title" className="section-title">
+        <h2 id="about-title" className="text-title">
           {labels.about}
         </h2>
-        <p className="mt-2 text-base leading-relaxed text-[var(--muted-foreground)]">
+        <p className="mt-2 text-[var(--muted-foreground)]">
           {labels.bio}
         </p>
       </section>
@@ -281,7 +242,7 @@ function Profile({ locale }: { locale: Locale }) {
         aria-labelledby="connect-title"
         tabIndex={-1}
       >
-        <h2 id="connect-title" className="section-title">
+        <h2 id="connect-title" className="text-title">
           {labels.connect}
         </h2>
         <div className="mt-3 flex flex-wrap items-center gap-2">

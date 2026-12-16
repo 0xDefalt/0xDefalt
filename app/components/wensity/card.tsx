@@ -50,7 +50,7 @@ export const CardTitle = React.forwardRef<
   <h3
     ref={ref}
     className={cn(
-      "font-[family-name:var(--primitive-font-display)] font-semibold text-base leading-none tracking-tight text-[var(--foreground)]",
+      "text-heading text-[var(--foreground)]",
       className
     )}
     {...props}
@@ -64,7 +64,7 @@ export const CardDescription = React.forwardRef<
 >(({ className, ...props }, ref) => (
   <p
     ref={ref}
-    className={cn("text-xs text-[var(--muted-foreground)]", className)}
+    className={cn("text-body text-[var(--muted-foreground)]", className)}
     {...props}
   />
 ));
