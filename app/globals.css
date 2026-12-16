@@ -334,13 +334,16 @@
     }
   }
 
-  [data-language]::before {
+  .coding-bar, [data-slot="badge"][data-language]::before {
+    background-color: var(--technology-latte, var(--accent));
+    background-color: light-dark(var(--technology-latte, var(--accent)), var(--technology-mocha, var(--accent)));
+  }
+
+  [data-slot="badge"][data-language]::before {
     width: 0.5rem;
     aspect-ratio: 1;
     flex: none;
     border-radius: 50%;
-    background-color: var(--technology-latte, var(--accent));
-    background-color: light-dark(var(--technology-latte, var(--accent)), var(--technology-mocha, var(--accent)));
     content: "";
   }
 

@@ -6,7 +6,8 @@ import { IconChevronDown } from "./components/wensity/icons/chevron-down";
 import { IconCode } from "./components/wensity/icons/code";
 import { IconExternalLink } from "./components/wensity/icons/external-link";
 import { Separator } from "./components/wensity/separator";
-import { GitHubActivity } from "./github-activity";
+import { ActivitySection } from "./github-activity";
+import { getCodingStats, type CodingStats } from "./wakatime";
 import { copy, languages, type Locale } from "./locales";
 import { getProjectMetadata } from "./project-metadata";
 import { ProjectRow } from "./project-row";
@@ -35,6 +36,7 @@ export async function PortfolioPage({
       ...await getProjectMetadata(project),
     })),
   );
+  const stats = await getCodingStats();
   const searchEntries: SearchEntry[] = [
     {
       title: labels.about,
@@ -54,9 +56,13 @@ export async function PortfolioPage({
       ],
     },
     {
-      title: labels.activity,
+      title: stats ? labels.activity : labels.githubActivity,
       href: `${site.href}#github-activity`,
-      keywords: [githubHandle, labels.activityPeriod],
+      keywords: [
+        "GitHub", githubHandle, labels.activityPeriod,
+        ...(stats ? ["WakaTime", labels.codingTime] : []),
+        ...(stats?.ai ? ["AI Coding", "IA"] : []),
+      ],
     },
     { title: labels.projects, href: `${site.href}#projects` },
     { title: labels.allProjects, href: site.projectsHref },
@@ -124,7 +130,7 @@ export async function PortfolioPage({
       </header>
 
       <main className="page-shell profile-frame" id="content" tabIndex={-1}>
-        {!catalog && <Profile locale={locale} />}
+        {!catalog && <Profile locale={locale} stats={stats} />}
         <section
           className="profile-section"
           id="projects"
@@ -194,7 +200,7 @@ export async function PortfolioPage({
   );
 }
 
-function Profile({ locale }: { locale: Locale }) {
+function Profile({ locale, stats }: { locale: Locale; stats: CodingStats | null }) {
   const labels = copy[locale];
 
   return (
@@ -286,7 +292,7 @@ function Profile({ locale }: { locale: Locale }) {
       </section>
 
       <Separator aria-hidden="true" />
-      <GitHubActivity locale={locale} />
+      <ActivitySection locale={locale} stats={stats} />
       <Separator aria-hidden="true" />
     </>
   );

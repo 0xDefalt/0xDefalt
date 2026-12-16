@@ -1,5 +1,8 @@
 "use client";
 
+import { Tabs } from "@base-ui/react/tabs";
+import { CodingActivity, activityTab } from "./coding-activity";
+import type { CodingStats } from "./wakatime";
 import { useEffect, useState } from "react";
 import { ActionLink } from "./components/action-link";
 import { Card } from "./components/wensity/card";
@@ -14,7 +17,7 @@ type Activity = "loading" | "unavailable" | Calendar;
 const contributionsUrl = `https://github-contributions-api.jogruber.de/v4/${githubHandle}?y=last`;
 const levels = [0, 1, 2, 3, 4];
 
-export function GitHubActivity({ locale }: { locale: Locale }) {
+export function ActivitySection({ locale, stats }: { locale: Locale; stats: CodingStats | null }) {
   const labels = copy[locale];
   const [activity, setActivity] = useState<Activity>("loading");
 
@@ -45,24 +48,37 @@ export function GitHubActivity({ locale }: { locale: Locale }) {
     };
   }, []);
 
+  const calendar = (
+    <Card className="px-3 py-3.5 sm:px-4">
+      {typeof activity === "string" ? (
+        <p role="status" className="grid min-h-28 place-items-center text-center text-body text-[var(--muted-foreground)]">
+          {activity === "loading" ? labels.activityLoading : labels.activityUnavailable}
+        </p>
+      ) : (
+        <ContributionCalendar calendar={activity} locale={locale} />
+      )}
+    </Card>
+  );
+
   return (
     <section className="profile-section" id="github-activity" aria-labelledby="github-activity-title" tabIndex={-1}>
       <div className="mb-2 flex flex-wrap items-center justify-between gap-x-3">
-        <h2 id="github-activity-title" className="text-title">{labels.activity}</h2>
+        <h2 id="github-activity-title" className="text-title">{stats ? labels.activity : labels.githubActivity}</h2>
         <ActionLink href={githubProfile} className="min-h-11 px-1.5">
           {githubHandle} <IconExternalLink />
         </ActionLink>
       </div>
 
-      <Card className="px-3 py-3.5 sm:px-4">
-        {typeof activity === "string" ? (
-          <p role="status" className="grid min-h-28 place-items-center text-center text-body text-[var(--muted-foreground)]">
-            {activity === "loading" ? labels.activityLoading : labels.activityUnavailable}
-          </p>
-        ) : (
-          <ContributionCalendar calendar={activity} locale={locale} />
-        )}
-      </Card>
+      {stats ? (
+        <Tabs.Root defaultValue="github">
+          <Tabs.List aria-labelledby="github-activity-title" activateOnFocus className="mb-3 flex flex-wrap gap-1">
+            <Tabs.Tab value="github" className={activityTab}>GitHub</Tabs.Tab>
+            <Tabs.Tab value="waka" className={activityTab}>WakaTime</Tabs.Tab>
+          </Tabs.List>
+          <Tabs.Panel value="github">{calendar}</Tabs.Panel>
+          <Tabs.Panel value="waka"><CodingActivity stats={stats} locale={locale} /></Tabs.Panel>
+        </Tabs.Root>
+      ) : calendar}
     </section>
   );
 }

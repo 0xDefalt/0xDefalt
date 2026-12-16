@@ -52,8 +52,8 @@ export const projects: readonly Project[] = [
       en: "Create your profile and receive questions, including anonymous ones.",
     },
     links: [
-      { kind: "github", href: "https://github.com/whoareu-app" },
       { kind: "website", href: "https://whoareu.app/" },
+      { kind: "github", href: "https://github.com/whoareu-app" },
     ],
   },
   {

@@ -50,6 +50,14 @@ export function ProjectRow({
               </time>
             </p>
           )}
+          {credit && (
+            <p className="mt-2 text-caption text-[var(--muted-foreground)]">
+              {labels.forkOf}{" "}
+              <a className="text-[var(--foreground)] underline decoration-[var(--accent)] underline-offset-3" href={credit.href}>
+                {credit.name}
+              </a>
+            </p>
+          )}
           {languages.length > 0 && (
             <div className="mt-3 flex flex-wrap gap-1.5">
               {languages.map((language) => (
@@ -59,18 +67,10 @@ export function ProjectRow({
               ))}
             </div>
           )}
-          {credit && (
-            <p className="mt-2 text-caption text-[var(--muted-foreground)]">
-              {labels.forkOf}{" "}
-              <a className="text-[var(--foreground)] underline decoration-[var(--accent)] underline-offset-3" href={credit.href}>
-                {credit.name}
-              </a>
-            </p>
-          )}
         </CardHeader>
         <CardFooter className="mt-auto px-4 pt-0 pb-4">
           <ul className="flex flex-wrap gap-1.5" role="list">
-            {links.map(({ kind, href }, index) => {
+            {links.map(({ kind, href }) => {
               const label = labels.links[kind];
 
               return (
@@ -78,7 +78,7 @@ export function ProjectRow({
                   <ActionLink
                     href={href}
                     aria-label={label + " — " + title}
-                    variant={featured && index === 0 ? "default" : "outline"}
+                    variant={kind === "website" ? "default" : "outline"}
                     size="sm"
                     className="min-h-11 px-2.5"
                   >
