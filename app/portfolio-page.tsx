@@ -1,3 +1,5 @@
+import { ContactDialog } from "./contact-dialog";
+import { ProgressiveImageLoading } from "./components/wensity/progressive-image-loading";
 import { ActionLink } from "./components/action-link";
 import { skills } from "./components/skill-icons/data";
 import { Skills } from "./skills";
@@ -208,12 +210,16 @@ function Profile({ locale, stats }: { locale: Locale; stats: CodingStats | null 
       <section aria-labelledby="profile-title">
         <div className="profile-cover" aria-hidden="true" />
         <div className="profile-identity">
-          <div
-            className="profile-avatar"
-            data-surface="panel"
-            aria-hidden="true"
-          >
-            E
+          <div className="profile-avatar overflow-hidden" data-surface="panel">
+            <ProgressiveImageLoading
+              src={`https://github.com/${githubHandle}.png?size=192`}
+              alt="Erick"
+              width={192}
+              height={192}
+              loading="eager"
+              placeholder="shimmer"
+              color="var(--accent-wash)"
+            />
           </div>
           <div>
             <h1 id="profile-title" className="text-display">
@@ -260,13 +266,7 @@ function Profile({ locale, stats }: { locale: Locale; stats: CodingStats | null 
           >
             {labels.resume}
           </Button>
-          <ActionLink
-            href="#contact"
-            variant="outline"
-            className="min-h-11 px-3.5"
-          >
-            {labels.contact}
-          </ActionLink>
+          <ContactDialog locale={locale} email={email} />
           <ActionLink
             href={githubProfile}
             variant="outline"

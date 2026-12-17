@@ -6,7 +6,7 @@ function count(value: unknown) {
   return typeof value === "number" && Number.isFinite(value) && value >= 0 ? value : null;
 }
 
-function changes(added: unknown, removed: unknown) {
+function sumPair(added: unknown, removed: unknown) {
   const a = count(added);
   const b = count(removed);
   return a === null || b === null ? null : a + b;
@@ -27,9 +27,16 @@ export function summarize(data: Record<string, unknown>) {
   const seconds = count(data.total_seconds_including_other_language) ?? count(data.total_seconds);
   if (seconds === null) return null;
 
+  const input = count(data.ai_input_tokens);
+  const output = count(data.ai_output_tokens);
+  const cached = count(data.ai_cached_input_tokens) ?? 0;
+  const review = count(data.ai_human_review_percent);
   const ai = {
-    generated: changes(data.ai_additions, data.ai_deletions) ?? count(data.ai_line_changes_total),
-    manual: changes(data.human_additions, data.human_deletions),
+    tokens: input !== null && output !== null ? input + cached + output : null,
+    cost: count(data.ai_model_total_cost),
+    review: review !== null && review <= 100 ? review : null,
+    generated: sumPair(data.ai_additions, data.ai_deletions) ?? count(data.ai_line_changes_total),
+    manual: sumPair(data.human_additions, data.human_deletions),
     sessions: count(data.ai_sessions),
     prompts: count(data.ai_prompt_events_total),
   };
@@ -38,7 +45,7 @@ export function summarize(data: Record<string, unknown>) {
     seconds,
     languages: topFive(data.languages),
     editors: topFive(data.editors),
-    ai: ai.generated || ai.sessions || ai.prompts ? ai : null,
+    ai: ai.generated || ai.sessions || ai.prompts || ai.tokens || ai.cost || ai.review !== null ? ai : null,
   };
 }
 
@@ -75,6 +82,10 @@ function summarizeDays(days: Day[]) {
 
   return summarize({
     total_seconds: total("total_seconds"),
+    ai_input_tokens: total("ai_input_tokens"),
+    ai_cached_input_tokens: total("ai_cached_input_tokens"),
+    ai_output_tokens: total("ai_output_tokens"),
+    ai_model_total_cost: total("ai_model_total_cost"),
     ai_sessions: total("ai_sessions"),
     ai_prompt_events_total: total("ai_prompt_events_total"),
     ai_additions: total("ai_additions"),
@@ -97,23 +108,23 @@ export const getCodingStats = cache(async () => {
   });
 
   try {
-    const report = await request("stats/last_30_days");
+    const report = await request("stats/last_7_days");
     if (report.status === 200) {
       const { data } = await report.json();
       if (data.is_up_to_date !== false) return summarize(data);
     }
 
-    // The monthly report may still be processing. Require 30 complete local days.
+    // The weekly report may still be processing. Require 7 complete local days.
     const tz = "America/Sao_Paulo";
     const today = new Intl.DateTimeFormat("sv-SE", { timeZone: tz }).format(new Date());
-    const dates = Array.from({ length: 30 }, (_, index) =>
-      new Date(Date.parse(today) - (30 - index) * 86400000).toISOString().slice(0, 10)
+    const dates = Array.from({ length: 7 }, (_, index) =>
+      new Date(Date.parse(today) - (7 - index) * 86400000).toISOString().slice(0, 10)
     );
-    const params = new URLSearchParams({ start: dates[0], end: dates[29], timezone: tz });
+    const params = new URLSearchParams({ start: dates[0], end: dates[6], timezone: tz });
     const response = await request("summaries?" + params);
     if (response.status !== 200) throw new Error("Summaries unavailable");
     const { data }: { data: Day[] } = await response.json();
-    if (data.length === 30 && data.every((day, i) => day.range.date === dates[i])) {
+    if (data.length === 7 && data.every((day, i) => day.range.date === dates[i])) {
       return summarizeDays(data);
     }
     console.warn("WakaTime returned an incomplete date range.");

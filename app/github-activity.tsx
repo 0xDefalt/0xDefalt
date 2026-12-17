@@ -4,12 +4,10 @@ import { Tabs } from "@base-ui/react/tabs";
 import { CodingActivity, activityTab } from "./coding-activity";
 import type { CodingStats } from "./wakatime";
 import { useEffect, useState } from "react";
-import { ActionLink } from "./components/action-link";
 import { Card } from "./components/wensity/card";
-import { IconExternalLink } from "./components/wensity/icons/external-link";
 import { buildContributionCalendar } from "./github-contributions";
 import { copy, type Locale } from "./locales";
-import { githubHandle, githubProfile } from "./projects";
+import { githubHandle } from "./projects";
 
 type Calendar = ReturnType<typeof buildContributionCalendar>;
 type Activity = "loading" | "unavailable" | Calendar;
@@ -62,12 +60,7 @@ export function ActivitySection({ locale, stats }: { locale: Locale; stats: Codi
 
   return (
     <section className="profile-section" id="github-activity" aria-labelledby="github-activity-title" tabIndex={-1}>
-      <div className="mb-2 flex flex-wrap items-center justify-between gap-x-3">
-        <h2 id="github-activity-title" className="text-title">{stats ? labels.activity : labels.githubActivity}</h2>
-        <ActionLink href={githubProfile} className="min-h-11 px-1.5">
-          {githubHandle} <IconExternalLink />
-        </ActionLink>
-      </div>
+      <h2 id="github-activity-title" className="mb-3 text-title">{stats ? labels.activity : labels.githubActivity}</h2>
 
       {stats ? (
         <Tabs.Root defaultValue="github">

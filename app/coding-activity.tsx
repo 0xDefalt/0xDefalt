@@ -36,10 +36,10 @@ export function CodingActivity({ stats, locale }: { stats: CodingStats; locale: 
 
   return (
     <Card className="p-4">
-      <p className={muted}>{labels.month}</p>
+      <p className={muted}>{labels.week}</p>
       <dl className="mt-3 flex flex-wrap gap-x-12 gap-y-3">
         <Metric label={labels.codingTime} value={duration(stats.seconds)} />
-        <Metric label={labels.dailyAverage} value={duration(stats.seconds / 30)} />
+        <Metric label={labels.dailyAverage} value={duration(stats.seconds / 7)} />
       </dl>
       {groups.length > 0 && (
         <>
@@ -88,15 +88,20 @@ function Breakdown({ items, total }: { items: CodingStats["languages"]; total: n
 function AIActivity({ ai, locale }: { ai: NonNullable<CodingStats["ai"]>; locale: Locale }) {
   const labels = copy[locale];
   const format = new Intl.NumberFormat(locale);
-  const { generated, manual, sessions, prompts } = ai;
+  const { generated, manual, sessions, prompts, tokens, cost, review } = ai;
   const share = generated !== null && manual !== null && generated + manual > 0
     ? generated / (generated + manual) : null;
 
   return (
     <>
-      <dl className="mt-3 flex flex-wrap gap-x-12 gap-y-3">
+      <dl className="mt-3 grid grid-cols-[repeat(auto-fit,minmax(min(100%,8rem),1fr))] gap-3">
         {sessions !== null && <Metric label={labels.aiSessions} value={format.format(sessions)} />}
         {prompts !== null && <Metric label={labels.prompts} value={format.format(prompts)} />}
+        {tokens !== null && <Metric label="Tokens" value={format.format(tokens)} />}
+        {cost !== null && (
+          <Metric label={labels.cost} value={cost.toLocaleString(locale, { style: "currency", currency: "USD" })} />
+        )}
+        {review !== null && <Metric label={labels.humanReview} value={review.toLocaleString(locale) + "%"} />}
       </dl>
       {generated !== null && (
         <div className="mt-4 grid gap-2 text-label tabular-nums">
@@ -114,7 +119,6 @@ function AIActivity({ ai, locale }: { ai: NonNullable<CodingStats["ai"]>; locale
               <span>{labels.humanChanges}</span><span>{format.format(manual)}</span>
             </div>
           )}
-          <p className={muted}>{labels.changesNote}</p>
         </div>
       )}
     </>
