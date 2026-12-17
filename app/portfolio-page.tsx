@@ -1,4 +1,4 @@
-import { ContactDialog } from "./contact-dialog";
+import { ContactForm } from "./contact-form";
 import { ProgressiveImageLoading } from "./components/wensity/progressive-image-loading";
 import { ActionLink } from "./components/action-link";
 import { skills } from "./components/skill-icons/data";
@@ -23,10 +23,10 @@ const linkedinProfile = "https://www.linkedin.com/in/ericknara";
 
 export async function PortfolioPage({
   locale,
-  catalog = false,
+  page = "profile",
 }: {
   locale: Locale;
-  catalog?: boolean;
+  page?: "profile" | "projects" | "contact";
 }) {
   const labels = copy[locale];
   const site = languages[locale];
@@ -50,7 +50,6 @@ export async function PortfolioPage({
       href: `${site.href}#connect`,
       keywords: [
         labels.resume,
-        labels.contact,
         labels.email,
         email,
         "GitHub",
@@ -66,6 +65,7 @@ export async function PortfolioPage({
         ...(stats?.ai ? ["AI Coding", "IA"] : []),
       ],
     },
+    { title: labels.contact, href: site.contactHref, keywords: [labels.subject, labels.message] },
     { title: labels.projects, href: `${site.href}#projects` },
     { title: labels.allProjects, href: site.projectsHref },
     {
@@ -84,8 +84,11 @@ export async function PortfolioPage({
       ],
     })),
   ];
-  const visibleProjects = catalog ? projectCards : projectCards.slice(0, 3);
-  const ProjectsHeading = catalog ? "h1" : "h2";
+  const home = page === "profile";
+  const contact = page === "contact";
+  const alternateHref = home ? alternate.href : contact ? alternate.contactHref : alternate.projectsHref;
+  const visibleProjects = !home ? projectCards : projectCards.slice(0, 3);
+  const Heading = home ? "h2" : "h1";
 
   return (
     <>
@@ -95,8 +98,8 @@ export async function PortfolioPage({
       <header className="page-shell">
         <div className="flex min-h-14 flex-wrap items-center justify-between gap-1">
           <ActionLink
-            href={catalog ? site.href : "#top"}
-            internal={catalog}
+            href={home ? "#top" : site.href}
+            internal={!home}
             className="min-h-11 gap-2 px-1.5 font-semibold tabular-nums slashed-zero"
           >
             <span className="brand-mark">
@@ -115,7 +118,7 @@ export async function PortfolioPage({
             />
             <ActionLink
               internal
-              href={catalog ? alternate.projectsHref : alternate.href}
+              href={alternateHref}
               hrefLang={alternateLocale}
               lang={alternateLocale}
               aria-label={`${alternate.code} — ${alternate.name}`}
@@ -132,14 +135,14 @@ export async function PortfolioPage({
       </header>
 
       <main className="page-shell profile-frame" id="content" tabIndex={-1}>
-        {!catalog && <Profile locale={locale} stats={stats} />}
+        {home && <Profile locale={locale} stats={stats} />}
         <section
           className="profile-section"
-          id="projects"
-          aria-labelledby="projects-title"
+          id={contact ? "contact-form" : "projects"}
+          aria-labelledby="page-section-title"
           tabIndex={-1}
         >
-          {catalog && (
+          {!home && (
             <ActionLink
               internal
               href={site.href}
@@ -148,34 +151,40 @@ export async function PortfolioPage({
               <IconChevronDown className="rotate-90" /> {labels.backToProfile}
             </ActionLink>
           )}
-          <ProjectsHeading
-            id="projects-title"
-            className={catalog ? "text-display mb-4" : "text-title mb-3"}
+          <Heading
+            id="page-section-title"
+            className={home ? "text-title mb-3" : "text-display mb-4"}
           >
-            {labels.projects}
-          </ProjectsHeading>
-          <div className="grid grid-cols-[repeat(auto-fit,minmax(min(100%,17rem),1fr))] gap-3">
-            {visibleProjects.map(({ project, ...metadata }) => (
-              <ProjectRow
-                key={project.id}
-                project={project}
-                locale={locale}
-                {...metadata}
-              />
-            ))}
-          </div>
-          {!catalog && (
-            <ActionLink
-              internal
-              href={site.projectsHref}
-              variant="outline"
-              className="mt-4 h-auto min-h-11 max-w-full px-3.5 py-2 text-center whitespace-normal"
-            >
-              {labels.allProjects} <IconChevronDown className="-rotate-90" />
-            </ActionLink>
+            {contact ? labels.contact : labels.projects}
+          </Heading>
+          {contact ? (
+            <ContactForm locale={locale} email={email} />
+          ) : (
+            <>
+              <div className="grid grid-cols-[repeat(auto-fit,minmax(min(100%,17rem),1fr))] gap-3">
+                {visibleProjects.map(({ project, ...metadata }) => (
+                  <ProjectRow
+                    key={project.id}
+                    project={project}
+                    locale={locale}
+                    {...metadata}
+                  />
+                ))}
+              </div>
+              {home && (
+                <ActionLink
+                  internal
+                  href={site.projectsHref}
+                  variant="outline"
+                  className="mt-4 h-auto min-h-11 max-w-full px-3.5 py-2 text-center whitespace-normal"
+                >
+                  {labels.allProjects} <IconChevronDown className="-rotate-90" />
+                </ActionLink>
+              )}
+            </>
           )}
         </section>
-        {!catalog && (
+        {home && (
           <>
             <Separator aria-hidden="true" />
             <Skills locale={locale} />
@@ -266,7 +275,9 @@ function Profile({ locale, stats }: { locale: Locale; stats: CodingStats | null 
           >
             {labels.resume}
           </Button>
-          <ContactDialog locale={locale} email={email} />
+          <ActionLink internal href={languages[locale].contactHref} variant="outline" className="min-h-11 px-3.5">
+            {labels.contact}
+          </ActionLink>
           <ActionLink
             href={githubProfile}
             variant="outline"
