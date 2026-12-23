@@ -82,7 +82,8 @@
                 "closeAllHomeButton": false,
                 "closeAllFolders": false,
                 "forceOpen": false,
-                "sidebarAnim": true
+                "sidebarAnim": true,
+                "closeServerFolder": false
             },
             "BetterGifAltText": {
                 "enabled": true
@@ -124,7 +125,8 @@
                 "blurAmount": 10
             },
             "CallTimer": {
-                "enabled": true
+                "enabled": true,
+                "format": "stopwatch"
             },
             "ClearURLs": {
                 "enabled": true
@@ -165,7 +167,8 @@
                 "remainInIdle": true
             },
             "CustomRPC": {
-                "enabled": true
+                "enabled": true,
+                "enablePresence": true
             },
             "Dearrow": {
                 "enabled": true,
@@ -186,9 +189,6 @@
                 "enabled": true,
                 "toolbarDevMenu": false
             },
-            "ExpressionCloner": {
-                "enabled": true
-            },
             "F8Break": {
                 "enabled": true
             },
@@ -202,7 +202,8 @@
                 "transformCompoundSentence": false
             },
             "FakeProfileThemes": {
-                "enabled": true
+                "enabled": true,
+                "nitroFirst": true
             },
             "FavoriteEmojiFirst": {
                 "enabled": true
@@ -285,9 +286,6 @@
             "KeepCurrentChannel": {
                 "enabled": true
             },
-            "LastFMRichPresence": {
-                "enabled": false
-            },
             "LoadingQuotes": {
                 "enabled": true,
                 "replaceEvents": true,
@@ -329,7 +327,8 @@
                 "ignoreGuilds": "",
                 "logEdits": true,
                 "logDeletes": true,
-                "deleteStyle": "text"
+                "deleteStyle": "text",
+                "logDeletedAttachments": true
             },
             "MoreQuickReactions": {
                 "enabled": true
@@ -424,17 +423,6 @@
                             "collapsed": false,
                             "channels": [
                                 "1271533153135231019"
-                            ]
-                        },
-                        {
-                            "id": "lefngc6v3l",
-                            "name": "Fast",
-                            "color": 10070709,
-                            "collapsed": false,
-                            "channels": [
-                                "1227622593138397287",
-                                "1228350186351231067",
-                                "1468702157304889537"
                             ]
                         }
                     ]
@@ -688,6 +676,30 @@
             },
             "NoMiddleClickPaste": {
                 "enabled": false
+            },
+            "ExpressionManager": {
+                "enabled": true
+            },
+            "MusicRichPresence": {
+                "enabled": false
+            },
+            "AddAttachments": {
+                "enabled": false
+            },
+            "BetterSearch": {
+                "enabled": false
+            },
+            "DirectFileDownload": {
+                "enabled": false
+            },
+            "GifProviderSwitcher": {
+                "enabled": false
+            },
+            "JumpToTop": {
+                "enabled": false
+            },
+            "MutedServersActivityBadge": {
+                "enabled": false
             }
         },
         "uiElements": {
@@ -704,9 +716,10 @@
             "authenticated": false,
             "url": "https://api.vencord.dev/",
             "settingsSync": false,
-            "settingsSyncVersion": 1782600793368
+            "settingsSyncVersion": 1794355620905
         },
-        "windowsMaterial": "none"
+        "windowsMaterial": "none",
+        "nativeTitleBar": false
     },
     "quickCss": ""
 }
