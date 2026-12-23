@@ -117,21 +117,4 @@ export const projects: readonly Project[] = [
       },
     ],
   },
-  {
-    id: "steam-cloud-manager",
-    title: "Defalt's Steam Cloud Manager",
-    category: "desktopApp",
-    tags: ["application"],
-    description: {
-      "pt-BR":
-        "Aplicativo em Rust cujo objetivo principal é gerenciar arquivos do Steam Cloud.",
-      en: "Rust application with primary purpose of manage Steam Cloud files.",
-    },
-    links: [
-      {
-        kind: "github",
-        href: "https://github.com/0xDefalt/steam-cloud-manager",
-      },
-    ],
-  },
 ];
