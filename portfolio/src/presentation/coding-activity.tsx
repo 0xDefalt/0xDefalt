@@ -3,8 +3,8 @@
 import { useState } from "react";
 import { buttonVariants } from "./components/wensity/button";
 import { Card } from "./components/wensity/card";
-import { copy, type Locale } from "./locales";
-import type { CodingStats } from "./wakatime";
+import { copy } from "./locales";
+import type { CodingStats, Locale } from "@/domain/portfolio";
 
 const muted = "text-caption text-[var(--muted-foreground)]";
 export const activityTab = buttonVariants({

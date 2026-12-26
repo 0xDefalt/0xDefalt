@@ -1,10 +1,9 @@
+import type { Locale, Project, ProjectMetadata } from "@/domain/portfolio";
 import { ActionLink } from "./components/action-link";
 import { Badge } from "./components/wensity/badge";
 import { Card, CardDescription, CardFooter, CardHeader, CardTitle } from "./components/wensity/card";
 import { IconExternalLink } from "./components/wensity/icons/external-link";
-import { copy, type Locale } from "./locales";
-import type { Project } from "./projects";
-import type { ProjectMetadata } from "./project-metadata";
+import { copy } from "./locales";
 
 export function ProjectRow({
   project, locale, languages, version, mainPush,

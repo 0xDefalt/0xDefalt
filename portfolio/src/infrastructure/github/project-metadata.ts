@@ -1,11 +1,6 @@
-import { cache } from "react";
-import type { Project } from "./projects";
+import "server-only";
 
-export type ProjectMetadata = {
-  languages: string[];
-  version?: string;
-  mainPush?: string;
-};
+import type { Project, ProjectMetadata } from "@/domain/portfolio";
 
 type Activity = { ref: string; timestamp: string; activity_type: string };
 
@@ -25,7 +20,7 @@ async function github<T>(url: string): Promise<T | null | undefined> {
   }
 }
 
-export const getProjectMetadata = cache(async (project: Project): Promise<ProjectMetadata> => {
+export async function readProjectMetadata(project: Project): Promise<ProjectMetadata> {
   const link = project.links.find(({ kind }) => kind === "github");
   const repo = link?.href.match(/^https:\/\/github\.com\/([^/]+\/[^/]+)\/?$/)?.[1];
   if (!repo) return { languages: [] };
@@ -53,4 +48,4 @@ export const getProjectMetadata = cache(async (project: Project): Promise<Projec
         .sort().at(-1)
     : undefined;
   return { languages, version: release?.tag_name, mainPush };
-});
+}

@@ -1,5 +1,5 @@
-import { copy } from "../../locales";
-import { PortfolioPage } from "../../portfolio-page";
+import { copy } from "@/presentation/locales";
+import { PortfolioPage } from "../../_portfolio-page";
 
 export const metadata = { title: `${copy.en.contact} · Erick` };
 

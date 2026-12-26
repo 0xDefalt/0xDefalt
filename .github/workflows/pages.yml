@@ -5,6 +5,9 @@ on:
     - cron: "17 6 * * *"
   push:
     branches: [main]
+    paths:
+      - portfolio/**
+      - .github/workflows/pages.yml
   workflow_dispatch:
 
 concurrency:
@@ -18,12 +21,16 @@ permissions:
 jobs:
   build:
     runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: portfolio
     steps:
       - uses: actions/checkout@v5
       - uses: actions/setup-node@v5
         with:
           node-version: 24
           cache: npm
+          cache-dependency-path: portfolio/package-lock.json
       - name: Configurar o GitHub Pages
         id: pages
         uses: actions/configure-pages@v5
@@ -35,7 +42,7 @@ jobs:
           WAKATIME_ACCESS_TOKEN: ${{ secrets.WAKATIME_ACCESS_TOKEN }}
       - uses: actions/upload-pages-artifact@v4
         with:
-          path: out
+          path: portfolio/out
 
   deploy:
     needs: build

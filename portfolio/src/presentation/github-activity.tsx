@@ -1,21 +1,22 @@
 "use client";
 
 import { Tabs } from "@base-ui/react/tabs";
-import { CodingActivity, activityTab } from "./coding-activity";
-import type { CodingStats } from "./wakatime";
 import { useEffect, useState } from "react";
+import type { ContributionCalendar as Calendar } from "@/domain/contributions";
+import type { CodingStats, Locale } from "@/domain/portfolio";
+import { CodingActivity, activityTab } from "./coding-activity";
 import { Card } from "./components/wensity/card";
-import { buildContributionCalendar } from "./github-contributions";
-import { copy, type Locale } from "./locales";
-import { githubHandle } from "./projects";
+import { copy } from "./locales";
 
-type Calendar = ReturnType<typeof buildContributionCalendar>;
 type Activity = "loading" | "unavailable" | Calendar;
 
-const contributionsUrl = `https://github-contributions-api.jogruber.de/v4/${githubHandle}?y=last`;
 const levels = [0, 1, 2, 3, 4];
 
-export function ActivitySection({ locale, stats }: { locale: Locale; stats: CodingStats | null }) {
+export function ActivitySection({ locale, stats, loadCalendar }: {
+  locale: Locale;
+  stats: CodingStats | null;
+  loadCalendar: (signal: AbortSignal) => Promise<Calendar>;
+}) {
   const labels = copy[locale];
   const [activity, setActivity] = useState<Activity>("loading");
 
@@ -24,12 +25,9 @@ export function ActivitySection({ locale, stats }: { locale: Locale; stats: Codi
     const timeout = window.setTimeout(() => controller.abort(), 8000);
     let active = true;
 
-    async function loadCalendar() {
+    async function refreshCalendar() {
       try {
-        const response = await fetch(contributionsUrl, { signal: controller.signal });
-        if (!response.ok) throw new Error("GitHub contribution request failed");
-
-        const calendar = buildContributionCalendar(await response.json());
+        const calendar = await loadCalendar(controller.signal);
         if (active) setActivity(calendar);
       } catch {
         if (active) setActivity("unavailable");
@@ -38,13 +36,13 @@ export function ActivitySection({ locale, stats }: { locale: Locale; stats: Codi
       }
     }
 
-    void loadCalendar();
+    void refreshCalendar();
     return () => {
       active = false;
       window.clearTimeout(timeout);
       controller.abort();
     };
-  }, []);
+  }, [loadCalendar]);
 
   const calendar = (
     <Card className="px-3 py-3.5 sm:px-4">

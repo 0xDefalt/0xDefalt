@@ -2,7 +2,8 @@
 
 import type { FormEvent } from "react";
 import { Button } from "./components/wensity/button";
-import { copy, type Locale } from "./locales";
+import { copy } from "./locales";
+import type { Locale } from "@/domain/portfolio";
 
 const field = "w-full rounded-[var(--primitive-radius-control)] border border-[var(--border)] bg-[var(--background)] px-3 py-2 text-body focus-visible:outline-2 focus-visible:outline-[var(--primitive-ring)]";
 

@@ -6,7 +6,8 @@ import { useEffect, useRef, useState } from "react";
 import { Button } from "./components/wensity/button";
 import { IconClose } from "./components/wensity/icons/close";
 import { IconSearch } from "./components/wensity/icons/search";
-import { copy, type Locale } from "./locales";
+import { copy } from "./locales";
+import type { Locale } from "@/domain/portfolio";
 import { filterSearchEntries, type SearchEntry } from "./site-search-data";
 
 export function SiteSearch({ entries, locale, basePath }: {

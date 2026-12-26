@@ -1,5 +1,5 @@
 import type { ReactNode } from "react";
-import { PortfolioDocument, portfolioMetadata } from "../portfolio-document";
+import { PortfolioDocument, portfolioMetadata } from "@/presentation/portfolio-document";
 
 export const metadata = portfolioMetadata("en");
 

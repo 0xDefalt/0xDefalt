@@ -1,23 +1,10 @@
-import type {
-  Locale,
-  ProjectCategory,
-  ProjectLink,
-  ProjectTag,
-} from "./locales";
+import type { PortfolioProfile, Project } from "@/domain/portfolio";
 
-export type Project = {
-  id: string;
-  title: string;
-  category: ProjectCategory;
-  featured?: boolean;
-  tags?: readonly ProjectTag[];
-  description: Record<Locale, string>;
-  credit?: { name: string; href: string };
-  links: readonly { kind: ProjectLink; href: string }[];
-};
-
-export const githubHandle = "0xDefalt";
-export const githubProfile = `https://github.com/${githubHandle}`;
+export const profile = {
+  githubHandle: "0xDefalt",
+  email: "erickhax@icloud.com",
+  linkedinUrl: "https://www.linkedin.com/in/ericknara",
+} satisfies PortfolioProfile;
 
 export const projects: readonly Project[] = [
   {

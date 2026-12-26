@@ -5,7 +5,8 @@ import { useState } from "react";
 import { skillCategories, skills } from "./components/skill-icons/data";
 import { Badge } from "./components/wensity/badge";
 import { buttonVariants } from "./components/wensity/button";
-import { copy, type Locale } from "./locales";
+import { copy } from "./locales";
+import type { Locale } from "@/domain/portfolio";
 
 export function Skills({ locale }: { locale: Locale }) {
   const labels = copy[locale];

@@ -1,6 +1,6 @@
-import { cache } from "react";
+import "server-only";
 
-type Breakdown = { name: string; seconds: number };
+import type { CodingBreakdown, CodingStats } from "@/domain/portfolio";
 
 function count(value: unknown) {
   return typeof value === "number" && Number.isFinite(value) && value >= 0 ? value : null;
@@ -12,7 +12,7 @@ function sumPair(added: unknown, removed: unknown) {
   return a === null || b === null ? null : a + b;
 }
 
-function topFive(items: unknown): Breakdown[] {
+function topFive(items: unknown): CodingBreakdown[] {
   if (!Array.isArray(items)) return [];
   return items.flatMap((item) => {
     const seconds = count(item?.total_seconds);
@@ -23,7 +23,7 @@ function topFive(items: unknown): Breakdown[] {
 }
 
 // Only these aggregates may cross the server/client boundary.
-export function summarize(data: Record<string, unknown>) {
+function summarize(data: Record<string, unknown>): CodingStats | null {
   const seconds = count(data.total_seconds_including_other_language) ?? count(data.total_seconds);
   if (seconds === null) return null;
 
@@ -48,8 +48,6 @@ export function summarize(data: Record<string, unknown>) {
     ai: ai.generated || ai.sessions || ai.prompts || ai.tokens || ai.cost || ai.review !== null ? ai : null,
   };
 }
-
-export type CodingStats = NonNullable<ReturnType<typeof summarize>>;
 
 type Day = {
   range: { date: string };
@@ -97,7 +95,7 @@ function summarizeDays(days: Day[]) {
   });
 }
 
-export const getCodingStats = cache(async () => {
+export async function readCodingStats(): Promise<CodingStats | null> {
   const token = process.env.WAKATIME_ACCESS_TOKEN?.trim();
   if (!token) return null;
 
@@ -132,4 +130,4 @@ export const getCodingStats = cache(async () => {
     console.warn("WakaTime stats unavailable. Check the OAuth token and read_stats scope.");
   }
   return null;
-});
+}

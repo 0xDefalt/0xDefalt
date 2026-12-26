@@ -1,3 +1,5 @@
+import type { Locale, ProjectCategory, ProjectLink, ProjectTag } from "@/domain/portfolio";
+
 export const languages = {
   "pt-BR": {
     href: "/",
@@ -17,7 +19,11 @@ export const languages = {
   },
 } as const;
 
-export type Locale = keyof typeof languages;
+type ProjectLabels = {
+  categories: Record<ProjectCategory, string>;
+  links: Record<ProjectLink, string>;
+  tags: Record<ProjectTag, string>;
+};
 
 export const copy = {
   "pt-BR": {
@@ -150,8 +156,4 @@ export const copy = {
       discord: "Discord",
     },
   },
-};
-
-export type ProjectCategory = keyof (typeof copy)[Locale]["categories"];
-export type ProjectLink = keyof (typeof copy)[Locale]["links"];
-export type ProjectTag = keyof (typeof copy)[Locale]["tags"];
+} satisfies Record<Locale, ProjectLabels & Record<string, unknown>>;
