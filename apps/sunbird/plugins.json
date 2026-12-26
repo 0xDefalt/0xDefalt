@@ -1,0 +1,125 @@
+{
+  "sunbird": 1,
+  "plugins": [
+    {
+      "name": "anonymise-file-names",
+      "enabled": true
+    },
+    {
+      "name": "better-folders",
+      "enabled": true
+    },
+    {
+      "name": "bigger-stream-preview",
+      "enabled": true
+    },
+    {
+      "name": "call-timer",
+      "enabled": true
+    },
+    {
+      "name": "clear-urls",
+      "enabled": true
+    },
+    {
+      "name": "custom-sounds",
+      "enabled": true
+    },
+    {
+      "name": "disable-call-idle",
+      "enabled": true
+    },
+    {
+      "name": "double-click-voice-channel",
+      "enabled": true
+    },
+    {
+      "name": "fakenitro",
+      "enabled": true
+    },
+    {
+      "name": "fix-embeds",
+      "enabled": true
+    },
+    {
+      "name": "game-activity-toggle",
+      "enabled": true
+    },
+    {
+      "name": "hide-media",
+      "enabled": true
+    },
+    {
+      "name": "image-zoom",
+      "enabled": true
+    },
+    {
+      "name": "member-count",
+      "enabled": true
+    },
+    {
+      "name": "message-latency",
+      "enabled": true
+    },
+    {
+      "name": "message-logger",
+      "enabled": true
+    },
+    {
+      "name": "no-accidental-calls",
+      "enabled": false
+    },
+    {
+      "name": "no-ads",
+      "enabled": true
+    },
+    {
+      "name": "no-f1",
+      "enabled": true
+    },
+    {
+      "name": "no-telemetry",
+      "enabled": true
+    },
+    {
+      "name": "permissions-viewer",
+      "enabled": true
+    },
+    {
+      "name": "pin-dms",
+      "enabled": true
+    },
+    {
+      "name": "platform-indicators",
+      "enabled": true
+    },
+    {
+      "name": "quick-delete",
+      "enabled": true
+    },
+    {
+      "name": "read-all",
+      "enabled": true
+    },
+    {
+      "name": "relationship-notifier",
+      "enabled": true
+    },
+    {
+      "name": "role-color-everywhere",
+      "enabled": true
+    },
+    {
+      "name": "send-timestamps",
+      "enabled": true
+    },
+    {
+      "name": "show-timeout-duration",
+      "enabled": true
+    },
+    {
+      "name": "spotify-tweaks",
+      "enabled": true
+    }
+  ]
+}
