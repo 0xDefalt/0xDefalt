@@ -99,9 +99,9 @@ export async function readCodingStats(): Promise<CodingStats | null> {
   const token = process.env.WAKATIME_ACCESS_TOKEN?.trim();
   if (!token) return null;
 
-  const request = (path: string) => fetch("https://wakatime.com/api/v1/users/current/" + path, {
+  const request = (path: string) => fetch("https://api.wakatime.com/api/v1/users/current/" + path, {
     headers: { Authorization: "Bearer " + token },
-    redirect: "error",
+    redirect: "manual",
     signal: AbortSignal.timeout(10000),
   });
 
@@ -120,14 +120,17 @@ export async function readCodingStats(): Promise<CodingStats | null> {
     );
     const params = new URLSearchParams({ start: dates[0], end: dates[6], timezone: tz });
     const response = await request("summaries?" + params);
-    if (response.status !== 200) throw new Error("Summaries unavailable");
+    if (response.status !== 200) {
+      console.warn(`WakaTime rejected the requests (stats HTTP ${report.status}, summaries HTTP ${response.status}).`);
+      return null;
+    }
     const { data }: { data: Day[] } = await response.json();
     if (data.length === 7 && data.every((day, i) => day.range.date === dates[i])) {
       return summarizeDays(data);
     }
     console.warn("WakaTime returned an incomplete date range.");
   } catch {
-    console.warn("WakaTime stats unavailable. Check the OAuth token and read_stats scope.");
+    console.warn("Unable to fetch or parse WakaTime activity.");
   }
   return null;
 }
