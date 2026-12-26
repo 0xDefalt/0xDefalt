@@ -56,7 +56,6 @@ export function Skills({ locale }: { locale: Locale }) {
                       className="skill-badge"
                       data-skill={name}
                       variant="outline"
-                      radius="pill"
                       leftIcon={
                         <svg
                           aria-hidden="true"

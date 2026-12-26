@@ -1,85 +1,31 @@
 // Wensity UI (MIT) · wensity/registry@aaa1fdd6f364172f0be5430e40e5cebf796891d9/badge.json
-"use client";
-
-import * as React from "react";
-import { useRender } from "@base-ui/react/use-render";
-import { IconClose } from "./icons/close";
+import type { HTMLAttributes, ReactNode } from "react";
 import { cn } from "./utils";
 
-export type BadgeVariant =
-  | "neutral"
-  | "success"
-  | "warning"
-  | "danger"
-  | "info"
-  | "brand"
-  | "outline";
+type BadgeVariant = "neutral" | "brand" | "outline";
+type BadgeSize = "sm" | "md";
 
-export type BadgeSize = "sm" | "md" | "lg";
-export type BadgeRadius = "sm" | "md" | "pill";
-
-export interface BadgeProps extends React.HTMLAttributes<HTMLElement> {
+type BadgeProps = HTMLAttributes<HTMLSpanElement> & {
   variant?: BadgeVariant;
   size?: BadgeSize;
-  radius?: BadgeRadius;
-  asChild?: boolean;
-  interactive?: boolean;
-  dot?: boolean;
-  pulseDot?: boolean;
-  leftIcon?: React.ReactNode;
-  rightIcon?: React.ReactNode;
-  onRemove?: () => void;
-  removeLabel?: string;
-}
+  leftIcon?: ReactNode;
+};
 
 const base = cn(
-  "group/badge relative inline-flex max-w-full shrink-0 items-center justify-center overflow-hidden",
+  "relative inline-flex max-w-full shrink-0 items-center justify-center overflow-hidden",
   "border text-label select-none",
   "transition-[background,border-color,color,box-shadow,opacity] duration-[var(--primitive-motion-fast)] ease-[var(--primitive-ease,cubic-bezier(0.22,1,0.36,1))]",
   "focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--primitive-ring)] focus-visible:ring-offset-2 focus-visible:ring-offset-[var(--background)]",
   "[&_svg]:pointer-events-none [&_svg]:shrink-0",
 );
 
-const interactiveClasses = "cursor-default";
-
 const sizes: Record<BadgeSize, string> = {
   sm: "min-h-6 gap-1.5 px-2.5 text-caption [&_svg]:size-3",
   md: "min-h-7 gap-1.5 px-3 [&_svg]:size-3.5",
-  lg: "min-h-8 gap-2 px-3.5 [&_svg]:size-4",
-};
-
-const radii: Record<BadgeRadius, string> = {
-  sm: "rounded-[var(--primitive-radius-control-sm)]",
-  md: "rounded-[var(--primitive-radius-control)]",
-  pill: "rounded-full",
-};
-
-/**
- * Surface role per variant (`data-surface`). Neutral and outline chips are a
- * lifted `frame` (rim with a lit top edge); status tones are soft tints with
- * a quiet rim in their own hue.
- */
-export const badgeSurface: Record<BadgeVariant, string | undefined> = {
-  neutral: "frame",
-  success: undefined,
-  warning: undefined,
-  danger: undefined,
-  info: undefined,
-  brand: undefined,
-  outline: "frame",
 };
 
 const variants: Record<BadgeVariant, string> = {
   neutral: "text-[var(--foreground)]",
-  // Soft tint: low-alpha fill and rim in the tone, the tone as text.
-  success:
-    "border-[color-mix(in_srgb,var(--primitive-success)_24%,transparent)] bg-[color-mix(in_srgb,var(--primitive-success)_11%,transparent)] text-[var(--primitive-success)]",
-  warning:
-    "border-[color-mix(in_srgb,var(--primitive-warning)_24%,transparent)] bg-[color-mix(in_srgb,var(--primitive-warning)_11%,transparent)] text-[var(--primitive-warning)]",
-  danger:
-    "border-[color-mix(in_srgb,var(--primitive-destructive)_24%,transparent)] bg-[color-mix(in_srgb,var(--primitive-destructive)_11%,transparent)] text-[var(--primitive-destructive)]",
-  info:
-    "border-[color-mix(in_srgb,var(--primitive-info)_24%,transparent)] bg-[color-mix(in_srgb,var(--primitive-info)_11%,transparent)] text-[var(--primitive-info)]",
   // The accent can be a deep solid (rose, ink), so its text leans toward the
   // foreground to stay readable on a dark card.
   brand:
@@ -87,150 +33,23 @@ const variants: Record<BadgeVariant, string> = {
   outline: "[--surface-face:transparent] text-[var(--foreground)]",
 };
 
-const dotColors: Record<BadgeVariant, string> = {
-  neutral: "bg-[var(--muted-foreground)]",
-  success: "bg-[var(--primitive-success)]",
-  warning: "bg-[var(--primitive-warning)]",
-  danger: "bg-[var(--primitive-destructive)]",
-  info: "bg-[var(--primitive-info)]",
-  brand: "bg-[var(--primitive-control-solid)]",
-  outline: "bg-[var(--foreground)]",
-};
-
-const closeSizes: Record<BadgeSize, string> = {
-  sm: "-mr-1 size-4",
-  md: "-mr-1 size-4.5",
-  lg: "-mr-1.5 size-5",
-};
-
-export function badgeVariants({
+export function Badge({
   variant = "neutral",
   size = "md",
-  radius = "pill",
-  interactive = false,
+  leftIcon,
   className,
-}: {
-  variant?: BadgeVariant;
-  size?: BadgeSize;
-  radius?: BadgeRadius;
-  interactive?: boolean;
-  className?: string;
-} = {}) {
-  return cn(
-    base,
-    variants[variant],
-    sizes[size],
-    radii[radius],
-    interactive && interactiveClasses,
-    className,
+  children,
+  ...props
+}: BadgeProps) {
+  return (
+    <span
+      data-slot="badge"
+      data-surface={variant === "brand" ? undefined : "frame"}
+      className={cn(base, variants[variant], sizes[size], "rounded-full", className)}
+      {...props}
+    >
+      {leftIcon && <span className="relative z-10 inline-flex">{leftIcon}</span>}
+      <span className="relative z-10 min-w-0 wrap-anywhere">{children}</span>
+    </span>
   );
 }
-
-export const Badge = React.forwardRef<HTMLElement, BadgeProps>(
-  (
-    {
-      className,
-      variant = "neutral",
-      size = "md",
-      radius = "pill",
-      asChild = false,
-      interactive = false,
-      dot = false,
-      pulseDot = false,
-      leftIcon,
-      rightIcon,
-      onRemove,
-      removeLabel = "Remove",
-      children,
-      ...props
-    },
-    ref,
-  ) => {
-    const isInteractive = interactive || Boolean(onRemove);
-    const composedClassName = badgeVariants({
-      variant,
-      size,
-      radius,
-      interactive: isInteractive,
-      className,
-    });
-
-    const body = (
-      <>
-        {dot ? (
-          <span className="relative z-10 inline-flex size-2 shrink-0 items-center justify-center">
-            {pulseDot ? (
-              <span
-                className={cn(
-                  "absolute inline-flex size-2 rounded-full opacity-40 motion-safe:animate-ping",
-                  dotColors[variant],
-                )}
-              />
-            ) : null}
-            <span className={cn("relative size-1.5 rounded-full", dotColors[variant])} />
-          </span>
-        ) : null}
-        {leftIcon ? <span className="relative z-10 inline-flex">{leftIcon}</span> : null}
-        <span className="relative z-10 min-w-0 wrap-anywhere">{children}</span>
-        {rightIcon ? (
-          <span className="relative z-10 inline-flex opacity-75 transition-opacity group-hover/badge:opacity-100">
-            {rightIcon}
-          </span>
-        ) : null}
-        {onRemove ? (
-          <button
-            type="button"
-            aria-label={removeLabel}
-            onClick={(event) => {
-              event.stopPropagation();
-              onRemove();
-            }}
-            className={cn(
-              "relative z-10 inline-flex shrink-0 items-center justify-center rounded-full text-current/62",
-              "transition-[background-color,color] duration-[var(--primitive-motion-fast)] ease-out",
-              "hover:bg-current/[0.10] hover:text-current",
-              "focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-current/20",
-              closeSizes[size],
-            )}
-          >
-            <IconClose />
-          </button>
-        ) : null}
-      </>
-    );
-
-    const asChildElement =
-      asChild && React.isValidElement(children) ? children : null;
-
-    const asChildRendered = useRender({
-      enabled: Boolean(asChildElement),
-      ref: ref as React.Ref<HTMLElement>,
-      render: asChildElement ?? undefined,
-      props: {
-        "data-slot": "badge",
-        "data-variant": variant,
-        "data-surface": badgeSurface[variant],
-        className: composedClassName,
-        children: body,
-        ...props,
-      },
-    });
-
-    if (asChildRendered) return asChildRendered;
-
-    return (
-      <span data-wensity-primitive=""
-        ref={ref}
-        data-slot="badge"
-        data-variant={variant}
-        data-surface={badgeSurface[variant]}
-        className={composedClassName}
-        {...props}
-      >
-        {body}
-      </span>
-    );
-  },
-);
-
-Badge.displayName = "Badge";

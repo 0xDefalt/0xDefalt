@@ -14,7 +14,6 @@ type ActionLinkProps = ComponentProps<"a"> & {
 export function ActionLink({ variant = "ghost", size, className, internal, ...props }: ActionLinkProps) {
   const linkProps = {
     ...props,
-    "data-wensity-primitive": "",
     "data-surface": buttonSurface[variant],
     className: buttonVariants({ variant, size, className }),
   };

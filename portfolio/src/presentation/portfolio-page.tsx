@@ -132,7 +132,7 @@ export function PortfolioView({ locale, page, data, profile, basePath, activity 
         </section>
         {home && (
           <>
-            <Separator aria-hidden="true" />
+            <Separator />
             <Skills locale={locale} />
           </>
         )}

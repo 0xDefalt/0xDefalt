@@ -17,15 +17,15 @@ export function ProjectRow({
         <CardHeader className="space-y-0 p-4">
           <div className="flex flex-wrap items-center gap-x-2.5 gap-y-2 text-caption text-[var(--muted-foreground)]">
             {featured && (
-              <Badge variant="brand" radius="pill" className="featured-label">{labels.mainProject}</Badge>
+              <Badge variant="brand" className="featured-label">{labels.mainProject}</Badge>
             )}
             {tags?.map((tag) => (
-              <Badge variant="neutral" radius="pill" key={tag}>{labels.tags[tag]}</Badge>
+              <Badge key={tag}>{labels.tags[tag]}</Badge>
             ))}
             <div className="inline-flex max-w-full flex-wrap items-center gap-2">
               <span>{labels.categories[category]}</span>
               {version && (
-                <Badge variant="outline" radius="pill" className="tabular-nums">
+                <Badge variant="outline" className="tabular-nums">
                   <span className="sr-only">{labels.version} </span>
                   {version.replace(/^v(?=\d)/i, "")}
                 </Badge>
@@ -60,7 +60,7 @@ export function ProjectRow({
           {languages.length > 0 && (
             <div className="mt-3 flex flex-wrap gap-1.5">
               {languages.map((language) => (
-                <Badge variant="outline" radius="pill" size="sm" data-language={language} key={language}>
+                <Badge variant="outline" size="sm" data-language={language} key={language}>
                   {language}
                 </Badge>
               ))}

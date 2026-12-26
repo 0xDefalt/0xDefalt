@@ -26,8 +26,6 @@ export function Profile({ locale, profile, activity }: {
               alt="Erick"
               width={192}
               height={192}
-              loading="eager"
-              placeholder="shimmer"
               color="var(--accent-wash)"
             />
           </div>
@@ -42,7 +40,7 @@ export function Profile({ locale, profile, activity }: {
         </div>
       </section>
 
-      <Separator aria-hidden="true" />
+      <Separator />
       <section
         className="profile-section"
         id="about"
@@ -57,7 +55,7 @@ export function Profile({ locale, profile, activity }: {
         </p>
       </section>
 
-      <Separator aria-hidden="true" />
+      <Separator />
       <section
         className="profile-section"
         id="connect"
@@ -103,9 +101,9 @@ export function Profile({ locale, profile, activity }: {
         </div>
       </section>
 
-      <Separator aria-hidden="true" />
+      <Separator />
       {activity}
-      <Separator aria-hidden="true" />
+      <Separator />
     </>
   );
 }
