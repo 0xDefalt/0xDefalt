@@ -75,6 +75,9 @@ export const copy = {
     backToTop: "Voltar ao topo",
     enableLight: "Ativar modo claro",
     enableDark: "Ativar modo escuro",
+    muteMusic: "Silenciar música",
+    unmuteMusic: "Ativar som da música",
+    musicUnavailable: "Música indisponível",
     categories: {
       mod: "Mod · Fabric",
       server: "Servidor · 26.x",
@@ -140,6 +143,9 @@ export const copy = {
     backToTop: "Back to top",
     enableLight: "Enable light mode",
     enableDark: "Enable dark mode",
+    muteMusic: "Mute music",
+    unmuteMusic: "Unmute music",
+    musicUnavailable: "Music unavailable",
     categories: {
       mod: "Mod · Fabric",
       server: "Server · 26.x",

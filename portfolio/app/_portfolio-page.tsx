@@ -1,5 +1,7 @@
 import "server-only";
 
+import { existsSync } from "node:fs";
+import { join } from "node:path";
 import { cache } from "react";
 import { loadPortfolio } from "@/application/load-portfolio";
 import type { Locale } from "@/domain/portfolio";
@@ -20,6 +22,11 @@ export async function PortfolioPage({ locale, page = "profile" }: {
   page?: PortfolioPageKind;
 }) {
   const data = await getPortfolio();
+  const basePath = process.env.PAGES_BASE_PATH || "";
+  const musicFile = "lofi.mp3";
+  const musicSrc = existsSync(join(process.cwd(), "public", musicFile))
+    ? `${basePath}/${musicFile}#t=15`
+    : undefined;
 
   return (
     <PortfolioView
@@ -27,7 +34,8 @@ export async function PortfolioPage({ locale, page = "profile" }: {
       page={page}
       data={data}
       profile={profile}
-      basePath={process.env.PAGES_BASE_PATH || ""}
+      basePath={basePath}
+      musicSrc={musicSrc}
       activity={page === "profile" && (
         <GithubActivity locale={locale} stats={data.stats} username={profile.githubHandle} />
       )}

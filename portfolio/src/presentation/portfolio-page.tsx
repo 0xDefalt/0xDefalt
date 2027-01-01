@@ -7,6 +7,7 @@ import { IconCode } from "./components/wensity/icons/code";
 import { Separator } from "./components/wensity/separator";
 import { ContactForm } from "./contact-form";
 import { copy, languages } from "./locales";
+import { MusicToggle } from "./music-toggle";
 import { buildPortfolioSearch } from "./portfolio-search";
 import { Profile } from "./profile";
 import { ProjectRow } from "./project-row";
@@ -16,12 +17,13 @@ import { ThemeToggle } from "./theme-toggle";
 
 export type PortfolioPageKind = "profile" | "projects" | "contact";
 
-export function PortfolioView({ locale, page, data, profile, basePath, activity }: {
+export function PortfolioView({ locale, page, data, profile, basePath, musicSrc, activity }: {
   locale: Locale;
   page: PortfolioPageKind;
   data: PortfolioData;
   profile: PortfolioProfile;
   basePath: string;
+  musicSrc?: string;
   activity: ReactNode;
 }) {
   const { email, githubHandle } = profile;
@@ -72,6 +74,14 @@ export function PortfolioView({ locale, page, data, profile, basePath, activity 
             >
               {alternate.code}
             </ActionLink>
+            {musicSrc && (
+              <MusicToggle
+                src={musicSrc}
+                mute={labels.muteMusic}
+                unmute={labels.unmuteMusic}
+                unavailable={labels.musicUnavailable}
+              />
+            )}
             <ThemeToggle
               enableLight={labels.enableLight}
               enableDark={labels.enableDark}
